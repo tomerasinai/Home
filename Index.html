@@ -1,0 +1,2935 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Home</title>
+
+  <!-- iOS PWA Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Home" />
+  <meta name="theme-color" content="#F2F2F7" />
+
+  <style>
+    :root {
+      --bg: #F2F2F7;
+      --bg-outer: #E5E5EA;
+      --card: #FFFFFF;
+      --text: #1C1C1E;
+      --muted: #8E8E93;
+      --border: rgba(0, 0, 0, 0.06);
+      --blue: #007AFF;
+      --pink: #FF2D55;
+      --green: #34C759;
+      --amber: #FF9500;
+      --purple: #AF52DE;
+      --indigo: #5856D6;
+      --radius: 16px;
+      --radius-lg: 22px;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-outer);
+      color: var(--text);
+      overscroll-behavior-y: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+      padding: 0;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* App Shell */
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      padding: max(12px, env(safe-area-inset-top)) 14px 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1E293B, #4F46E5);
+      color: #FFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.28);
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      margin: 0;
+      line-height: 1.1;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: background 0.15s;
+    }
+
+    .user-pill.p1 { background: rgba(0, 122, 255, 0.1); color: var(--blue); border-color: rgba(0, 122, 255, 0.22); }
+    .user-pill.p2 { background: rgba(255, 45, 85, 0.1); color: var(--pink); border-color: rgba(255, 45, 85, 0.22); }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .dot-p1 { background: var(--blue); }
+    .dot-p2 { background: var(--pink); }
+    .dot-both { background: var(--green); }
+    .dot-buddy { background: var(--amber); }
+    .dot-bday { background: var(--purple); }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+    }
+
+    /* Main Content */
+    .app-main {
+      flex: 1;
+      padding: 12px 14px calc(86px + env(safe-area-inset-bottom)) 14px;
+    }
+
+    .section-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .card-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Segmented Control */
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: rgba(118, 118, 128, 0.14);
+      padding: 3px;
+      border-radius: 12px;
+    }
+
+    .seg-btn {
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .seg-btn.active {
+      background: var(--card);
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .btn-primary { background: var(--blue); color: #FFF; }
+    .btn-dark { background: var(--text); color: #FFF; }
+    .btn-purple { background: var(--purple); color: #FFF; }
+    .btn-amber { background: var(--amber); color: #FFF; }
+    .btn-soft { background: var(--bg); color: var(--text); }
+    .btn-soft-blue { background: rgba(0, 122, 255, 0.12); color: var(--blue); }
+    .btn-soft-red { background: rgba(255, 45, 85, 0.12); color: var(--pink); }
+    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 999px; }
+    .btn-block { width: 100%; padding: 12px; font-size: 14px; border-radius: 14px; }
+
+    /* Inputs */
+    .input, .select, .textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: rgba(0, 122, 255, 0.45);
+      background: #FFF;
+    }
+
+    .textarea {
+      resize: none;
+    }
+
+    .label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    /* Pills & Chips */
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: var(--bg);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      border: 1px solid transparent;
+    }
+
+    .chip.active {
+      background: var(--text);
+      color: #FFF;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .badge-p1 { background: rgba(0, 122, 255, 0.12); color: var(--blue); }
+    .badge-p2 { background: rgba(255, 45, 85, 0.12); color: var(--pink); }
+    .badge-both { background: rgba(52, 199, 89, 0.14); color: #1E8E3E; }
+    .badge-buddy { background: rgba(255, 149, 0, 0.14); color: #C25E00; }
+    .badge-urgent { background: rgba(255, 45, 85, 0.14); color: var(--pink); }
+    .badge-gray { background: var(--bg); color: var(--muted); }
+
+    /* Calendar Grid */
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+
+    .cal-day {
+      min-height: 54px;
+      border-radius: 12px;
+      background: rgba(242, 242, 247, 0.65);
+      border: 1.5px solid transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 2px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .cal-day.today {
+      background: rgba(0, 122, 255, 0.1);
+      border-color: rgba(0, 122, 255, 0.35);
+      color: var(--blue);
+    }
+
+    .cal-day.selected {
+      background: var(--text);
+      color: #FFF;
+      border-color: var(--text);
+    }
+
+    .cal-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-height: 6px;
+    }
+
+    .cal-dots span {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+    }
+
+    /* Shift Colors */
+    .shift-morning { background: #FEF3C7; border-color: #FCD34D; color: #92400E; }
+    .shift-afternoon { background: #FFEDD5; border-color: #FDBA74; color: #9A3412; }
+    .shift-night { background: #E0E7FF; border-color: #A5B4FC; color: #3730A3; }
+    .shift-off { background: #D1FAE5; border-color: #6EE7B7; color: #065F46; }
+    .shift-custom { background: #F3E8FF; border-color: #D8B4FE; color: #6B21A8; }
+
+    /* Check Circle */
+    .check-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #C7C7CC;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 13px;
+      font-weight: 800;
+      color: #FFF;
+      background: #FFF;
+    }
+
+    .check-circle.done {
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .strike {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    /* Border Accent */
+    .accent-p1 { border-right: 4px solid var(--blue); }
+    .accent-p2 { border-right: 4px solid var(--pink); }
+    .accent-both { border-right: 4px solid var(--green); }
+    .accent-buddy { border-right: 4px solid var(--amber); }
+
+    /* Hero Buddy Card */
+    .buddy-hero {
+      background: linear-gradient(135deg, #FF9500, #FF5E00);
+      color: #FFF;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: 0 6px 18px rgba(255, 115, 0, 0.25);
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat-box {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+
+    .stat-num {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Bottom Navigation (6 Compact Tabs) */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
+      padding: 6px 4px max(8px, env(safe-area-inset-bottom)) 4px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 2px;
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 2px;
+      border-radius: 10px;
+      color: var(--muted);
+      position: relative;
+    }
+
+    .nav-btn.active {
+      color: var(--blue);
+    }
+
+    .nav-icon {
+      font-size: 19px;
+      line-height: 1.2;
+    }
+
+    .nav-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+
+    /* Modals / Bottom Sheets */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.42);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card);
+      border-radius: 24px 24px 0 0;
+      padding: 14px 18px max(24px, env(safe-area-inset-bottom)) 18px;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.18);
+    }
+
+    .sheet-handle {
+      width: 38px;
+      height: 5px;
+      border-radius: 99px;
+      background: #D1D1D6;
+      margin: 0 auto 12px auto;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .sheet-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: max(62px, calc(env(safe-area-inset-top) + 52px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      background: rgba(28, 28, 30, 0.94);
+      color: #FFF;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+      white-space: nowrap;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .empty-box {
+      text-align: center;
+      padding: 26px 14px;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1.5px dashed rgba(0, 0, 0, 0.12);
+      border-radius: var(--radius);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      padding: 0 4px;
+      margin: 4px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== HEADER ==================== -->
+    <header class="app-header">
+      <div>
+        <div class="brand-row">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.5L12 3l9 7.5"></path>
+              <path d="M5 9.5V20a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1V9.5"></path>
+            </svg>
+          </div>
+          <h1 class="brand-title">Home</h1>
+        </div>
+        <div id="sync-status-pill" class="sync-pill">🟡 שמור במכשיר</div>
+      </div>
+
+      <div class="header-actions">
+        <button id="active-user-btn" type="button" class="user-pill p1" onclick="toggleActivePartner()">
+          <span id="active-user-dot" class="dot dot-p1"></span>
+          <span id="active-user-label">אני: תומר</span>
+        </button>
+        <button type="button" class="icon-btn" onclick="openSettingsModal()" aria-label="הגדרות">⚙️</button>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="app-main">
+
+      <!-- TAB 1: CALENDAR & BIRTHDAYS -->
+      <section id="view-calendar" class="section-stack">
+        <div class="segmented">
+          <button type="button" id="calsub-month" class="seg-btn active" onclick="setCalSubTab('month')">📅 לוח חודשי</button>
+          <button type="button" id="calsub-birthdays" class="seg-btn" onclick="setCalSubTab('birthdays')">🎂 ימי הולדת</button>
+        </div>
+
+        <!-- 1A: Monthly Calendar -->
+        <div id="cal-panel-month" class="section-stack">
+          <div id="bday-banner" class="hidden"></div>
+
+          <div class="card">
+            <div class="cal-header">
+              <div style="display:flex;align-items:center;gap:6px;">
+                <button type="button" class="icon-btn" onclick="changeCalMonth(-1)" aria-label="חודש קודם">›</button>
+                <strong id="cal-month-title" style="min-width:110px;text-align:center;font-size:15px;"></strong>
+                <button type="button" class="icon-btn" onclick="changeCalMonth(1)" aria-label="חודש הבא">‹</button>
+              </div>
+              <button type="button" class="btn btn-soft-blue btn-sm" onclick="goToday()">היום</button>
+            </div>
+
+            <div class="cal-weekdays">
+              <div>א'</div><div>ב'</div><div>ג'</div><div>ד'</div><div>ה'</div><div>ו'</div><div>ש'</div>
+            </div>
+            <div id="cal-grid" class="cal-grid"></div>
+
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:10px;padding-top:8px;border-top:1px solid var(--border);font-size:10px;font-weight:700;color:var(--muted);">
+              <span><span class="dot dot-p1"></span> <span class="lbl-p1">תומר</span></span>
+              <span><span class="dot dot-p2"></span> <span class="lbl-p2">אבלין</span></span>
+              <span><span class="dot dot-both"></span> שנינו</span>
+              <span><span class="dot dot-buddy"></span> באדי</span>
+              <span>🎂 יום הולדת</span>
+              <span>☀️/🌙 משמרת</span>
+            </div>
+          </div>
+
+          <div class="card-row" style="padding:0 2px;">
+            <div>
+              <div id="agenda-date-title" style="font-size:15px;font-weight:800;"></div>
+              <div id="agenda-date-sub" style="font-size:12px;color:var(--muted);"></div>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openEventModal()">+ הוסף אירוע</button>
+          </div>
+
+          <div id="agenda-list" class="section-stack"></div>
+        </div>
+
+        <!-- 1B: Birthdays -->
+        <div id="cal-panel-birthdays" class="section-stack hidden">
+          <div class="card section-stack" style="gap:10px;">
+            <div class="card-row">
+              <div>
+                <div style="font-size:14px;font-weight:800;">🔔 התראות ימי הולדת</div>
+                <div id="notif-status" style="font-size:11px;color:var(--muted);margin-top:2px;"></div>
+              </div>
+              <button type="button" id="notif-btn" class="btn btn-purple btn-sm" onclick="requestNotifications()">הפעל התראות</button>
+            </div>
+            <div class="grid-2">
+              <button type="button" class="btn btn-soft-blue" style="font-size:12px;padding:9px;" onclick="exportAllBirthdaysICS()">📅 ייצא לאייפון (.ics)</button>
+              <button type="button" class="btn btn-purple" style="font-size:12px;padding:9px;" onclick="openBirthdayModal()">+ הוסף יום הולדת</button>
+            </div>
+            <div style="font-size:11px;color:var(--muted);line-height:1.4;">
+              💡 באייפון מומלץ ללחוץ על <strong>״ייצא לאייפון (.ics)״</strong> כדי לקבל התראות שנתיות אמינות ישירות מיומן האייפון.
+            </div>
+          </div>
+
+          <div id="birthdays-list" class="section-stack"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: TOMER'S WORK SHIFTS -->
+      <section id="view-shifts" class="section-stack hidden">
+        <div class="card section-stack" style="gap:10px;">
+          <div class="card-row">
+            <div>
+              <div style="font-size:16px;font-weight:800;">סידור עבודה — <span class="lbl-p1">תומר</span></div>
+              <div style="font-size:11px;color:var(--muted);">בחר משמרת ולחץ על הימים בלוח לשיבוץ מהיר</div>
+            </div>
+            <button type="button" class="btn btn-soft btn-sm" onclick="openShiftHoursModal()">⚙️ שעות</button>
+          </div>
+
+          <div class="chips-wrap" id="shift-brush-bar">
+            <button type="button" class="chip" data-brush="morning" onclick="setShiftBrush('morning')">☀️ בוקר</button>
+            <button type="button" class="chip" data-brush="afternoon" onclick="setShiftBrush('afternoon')">🌤️ צהריים</button>
+            <button type="button" class="chip" data-brush="night" onclick="setShiftBrush('night')">🌙 לילה</button>
+            <button type="button" class="chip" data-brush="off" onclick="setShiftBrush('off')">🏖️ חופש</button>
+            <button type="button" class="chip" data-brush="custom" onclick="setShiftBrush('custom')">⏱️ מותאם</button>
+            <button type="button" class="chip" data-brush="clear" onclick="setShiftBrush('clear')">🗑️ נקה</button>
+          </div>
+          <div id="shift-brush-hint" style="font-size:11px;font-weight:700;color:var(--blue);"></div>
+        </div>
+
+        <div class="card">
+          <div class="cal-header">
+            <div style="display:flex;align-items:center;gap:6px;">
+              <button type="button" class="icon-btn" onclick="changeShiftMonth(-1)">›</button>
+              <strong id="shift-month-title" style="min-width:110px;text-align:center;font-size:15px;"></strong>
+              <button type="button" class="icon-btn" onclick="changeShiftMonth(1)">‹</button>
+            </div>
+            <button type="button" class="btn btn-soft-red btn-sm" onclick="clearShiftMonth()">נקה חודש</button>
+          </div>
+          <div class="cal-weekdays">
+            <div>א'</div><div>ב'</div><div>ג'</div><div>ד'</div><div>ה'</div><div>ו'</div><div>ש'</div>
+          </div>
+          <div id="shift-grid" class="cal-grid"></div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div id="stat-shifts-total" class="stat-num" style="color:var(--blue);">0</div>
+            <div class="stat-lbl">משמרות החודש</div>
+          </div>
+          <div class="stat-box">
+            <div id="stat-shifts-hours" class="stat-num" style="color:var(--green);">0</div>
+            <div class="stat-lbl">סה״כ שעות</div>
+          </div>
+          <div class="stat-box">
+            <div id="stat-shifts-night" class="stat-num" style="color:var(--indigo);">0</div>
+            <div class="stat-lbl">משמרות לילה 🌙</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: TASKS & CHORES -->
+      <section id="view-tasks" class="section-stack hidden">
+        <div class="segmented">
+          <button type="button" id="tsub-chores" class="seg-btn active" onclick="setTasksSubTab('chores')">🏠 מטלות בבית</button>
+          <button type="button" id="tsub-general" class="seg-btn" onclick="setTasksSubTab('general')">✅ משימות</button>
+        </div>
+
+        <!-- 3A: Home Chores -->
+        <div id="tasks-panel-chores" class="section-stack">
+          <div class="card section-stack" style="gap:8px;">
+            <div class="card-row">
+              <strong style="font-size:13px;">הוספה מהירה ⚡</strong>
+              <button type="button" class="btn btn-soft-blue btn-sm" onclick="openChoreModal()">+ מטלה חדשה</button>
+            </div>
+            <div class="chips-wrap">
+              <button type="button" class="chip" onclick="quickAddChore('להוריד זבל')">🗑️ להוריד זבל</button>
+              <button type="button" class="chip" onclick="quickAddChore('כלים')">🍽️ כלים</button>
+              <button type="button" class="chip" onclick="quickAddChore('כביסה')">🧺 כביסה</button>
+              <button type="button" class="chip" onclick="quickAddChore('שואב אבק')">🧹 שואב אבק</button>
+              <button type="button" class="chip" onclick="quickAddChore('סדר בבית')">🛋️ סדר בבית</button>
+              <button type="button" class="chip" onclick="quickAddChore('ניקיון שירותים')">🧼 ניקיון שירותים</button>
+              <button type="button" class="chip" onclick="quickAddChore('החלפת מצעים')">🛏️ החלפת מצעים</button>
+            </div>
+          </div>
+
+          <div class="card-row">
+            <div class="chips-wrap" id="chore-filter-bar">
+              <button type="button" class="chip" data-cf="all" onclick="setChoreFilter('all')">הכל</button>
+              <button type="button" class="chip" data-cf="p1" onclick="setChoreFilter('p1')"></button>
+              <button type="button" class="chip" data-cf="p2" onclick="setChoreFilter('p2')"></button>
+              <button type="button" class="chip" data-cf="both" onclick="setChoreFilter('both')">שנינו</button>
+            </div>
+            <button type="button" class="btn btn-soft-blue btn-sm" onclick="resetRecurringChores()">↻ איפוס</button>
+          </div>
+
+          <div id="chores-list" class="section-stack"></div>
+        </div>
+
+        <!-- 3B: General Tasks -->
+        <div id="tasks-panel-general" class="section-stack hidden">
+          <div class="card-row">
+            <div class="chips-wrap" id="task-filter-bar">
+              <button type="button" class="chip" data-tf="all" onclick="setTaskFilter('all')">הכל</button>
+              <button type="button" class="chip" data-tf="p1" onclick="setTaskFilter('p1')"></button>
+              <button type="button" class="chip" data-tf="p2" onclick="setTaskFilter('p2')"></button>
+              <button type="button" class="chip" data-tf="both" onclick="setTaskFilter('both')">שנינו</button>
+            </div>
+            <button type="button" class="btn btn-dark btn-sm" onclick="openEventModal({ defaultType: 'task', noDate: true })">+ משימה</button>
+          </div>
+
+          <div id="general-tasks-list" class="section-stack"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: BUDDY WALKS & CARE -->
+      <section id="view-buddy" class="section-stack hidden">
+        <div class="buddy-hero">
+          <div class="card-row" style="align-items:flex-start;">
+            <div>
+              <div style="font-size:20px;font-weight:800;">🐾 טיולים עם באדי</div>
+              <div id="buddy-elapsed" style="font-size:14px;font-weight:700;margin-top:6px;">עוד לא תועד טיול</div>
+              <div id="buddy-last-meta" style="font-size:12px;opacity:0.9;margin-top:2px;"></div>
+            </div>
+            <div style="background:rgba(255,255,255,0.22);border-radius:14px;padding:8px 14px;text-align:center;">
+              <div id="buddy-today-count" style="font-size:24px;font-weight:800;line-height:1;">0</div>
+              <div style="font-size:10px;font-weight:700;margin-top:3px;">טיולים היום</div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-block" style="background:#FFF;color:#E65100;margin-top:14px;box-shadow:0 4px 12px rgba(0,0,0,0.12);" onclick="openWalkModal()">
+            ➕ תעד טיול עכשיו
+          </button>
+        </div>
+
+        <!-- Buddy Notes & Reminders -->
+        <div class="card section-stack" style="gap:8px;">
+          <strong style="font-size:13px;">🩺 תזכורות וטיפול בבאדי</strong>
+          <form onsubmit="addBuddyNote(event)" style="display:flex;gap:6px;">
+            <input id="buddy-note-input" class="input" type="text" required placeholder="וטרינר, אוכל נגמר, אמפולה..." />
+            <button type="submit" class="btn btn-amber" style="white-space:nowrap;">הוסף</button>
+          </form>
+          <div id="buddy-notes-list" class="section-stack" style="gap:6px;"></div>
+        </div>
+
+        <div class="section-title">היסטוריית טיולים</div>
+        <div id="buddy-walks-list" class="section-stack"></div>
+      </section>
+
+      <!-- TAB 5: SHOPPING -->
+      <section id="view-shopping" class="section-stack hidden">
+        <div class="segmented">
+          <button type="button" id="ssub-super" class="seg-btn active" onclick="setShopSubTab('super')">🛒 סופר</button>
+          <button type="button" id="ssub-tobuy" class="seg-btn" onclick="setShopSubTab('tobuy')">🛍️ דברים שצריך לקנות</button>
+        </div>
+
+        <!-- 5A: Supermarket -->
+        <div id="shop-panel-super" class="section-stack">
+          <form class="card section-stack" style="gap:8px;" onsubmit="addGrocery(event)">
+            <div style="display:flex;gap:6px;">
+              <input id="groc-title" class="input" type="text" required placeholder="הוסף מוצר לסופר..." />
+              <input id="groc-qty" class="input" type="text" placeholder="כמות" style="width:74px;text-align:center;" />
+            </div>
+            <div style="display:flex;gap:6px;">
+              <select id="groc-cat" class="select">
+                <option value="ירקות ופירות">🥦 ירקות ופירות</option>
+                <option value="מוצרי חלב">🥛 מוצרי חלב</option>
+                <option value="בשר וחלבון">🥩 בשר וחלבון</option>
+                <option value="מזווה">🥫 מזווה</option>
+                <option value="ניקיון">🧴 ניקיון</option>
+                <option value="שונות">✨ שונות</option>
+              </select>
+              <button type="submit" class="btn btn-primary" style="white-space:nowrap;">הוסף</button>
+            </div>
+          </form>
+
+          <div class="card-row" style="padding:0 2px;">
+            <span id="groc-summary" style="font-size:12px;font-weight:700;color:var(--muted);"></span>
+            <button type="button" id="groc-clear-btn" class="btn btn-soft-red btn-sm hidden" onclick="clearDoneGroceries()">נקה פריטים שנקנו</button>
+          </div>
+
+          <div id="groc-list" class="section-stack"></div>
+        </div>
+
+        <!-- 5B: Things to Buy -->
+        <div id="shop-panel-tobuy" class="section-stack hidden">
+          <div class="card card-row">
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--muted);">סה״כ משוער (פתוחים)</div>
+              <div id="tobuy-total" style="font-size:18px;font-weight:800;">₪0</div>
+            </div>
+            <button type="button" class="btn btn-dark btn-sm" onclick="openToBuyModal()">+ הוסף פריט</button>
+          </div>
+          <div id="tobuy-list" class="section-stack"></div>
+        </div>
+      </section>
+
+      <!-- TAB 6: NOTES / JOURNAL -->
+      <section id="view-notes" class="section-stack hidden">
+        <form class="card section-stack" style="gap:8px;" onsubmit="addJournalNote(event)">
+          <div class="card-row">
+            <strong style="font-size:13px;">💌 פתק חדש ליומן המשותף</strong>
+            <span id="note-author-badge" class="badge badge-p1"></span>
+          </div>
+          <input id="note-title" class="input" type="text" placeholder="כותרת (אופציונלי)" />
+          <textarea id="note-body" class="textarea" rows="3" required placeholder="רעיון לדייט, קישור, זיכרון או תזכורת..."></textarea>
+          <div class="card-row">
+            <select id="note-tag" class="select" style="width:auto;padding:7px 10px;font-size:12px;">
+              <option value="זוגיות">❤️ זוגיות</option>
+              <option value="דייט">🍷 רעיון לדייט</option>
+              <option value="תזכורת">📌 תזכורת</option>
+              <option value="באדי">🐾 באדי</option>
+              <option value="כללי">✨ כללי</option>
+            </select>
+            <button type="submit" class="btn btn-dark btn-sm" style="padding:8px 18px;">פרסם</button>
+          </div>
+        </form>
+
+        <div id="notes-list" class="section-stack"></div>
+      </section>
+
+    </main>
+
+    <!-- ==================== 6-TAB BOTTOM NAVIGATION ==================== -->
+    <nav class="bottom-nav" aria-label="ניווט ראשי">
+      <button type="button" id="nav-calendar" class="nav-btn active" onclick="switchTab('calendar')">
+        <span class="nav-icon">📅</span>
+        <span class="nav-lbl">לוח שנה</span>
+      </button>
+      <button type="button" id="nav-shifts" class="nav-btn" onclick="switchTab('shifts')">
+        <span class="nav-icon">🕒</span>
+        <span class="nav-lbl">משמרות</span>
+      </button>
+      <button type="button" id="nav-tasks" class="nav-btn" onclick="switchTab('tasks')">
+        <span class="nav-icon">✅</span>
+        <span class="nav-lbl">מטלות</span>
+      </button>
+      <button type="button" id="nav-buddy" class="nav-btn" onclick="switchTab('buddy')">
+        <span class="nav-icon">🐾</span>
+        <span class="nav-lbl">באדי</span>
+      </button>
+      <button type="button" id="nav-shopping" class="nav-btn" onclick="switchTab('shopping')">
+        <span class="nav-icon">🛒</span>
+        <span class="nav-lbl">קניות</span>
+      </button>
+      <button type="button" id="nav-notes" class="nav-btn" onclick="switchTab('notes')">
+        <span class="nav-icon">📝</span>
+        <span class="nav-lbl">פתקים</span>
+      </button>
+    </nav>
+
+    <!-- ==================== MODAL: EVENT / TASK ==================== -->
+    <div id="modal-event" class="modal-backdrop hidden" onclick="backdropClose(event, 'modal-event')">
+      <div class="modal-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+          <h3 id="ev-modal-title" class="sheet-title">אירוע / משימה</h3>
+          <button type="button" class="icon-btn" onclick="closeModal('modal-event')">✕</button>
+        </div>
+        <form onsubmit="saveEventForm(event)">
+          <input type="hidden" id="ev-id" />
+          <div class="form-group segmented">
+            <button type="button" id="ev-type-event" class="seg-btn active" onclick="setEvFormType('event')">📅 אירוע</button>
+            <button type="button" id="ev-type-task" class="seg-btn" onclick="setEvFormType('task')">✅ משימה</button>
+          </div>
+          <div class="form-group">
+            <label class="label">כותרת</label>
+            <input id="ev-title" class="input" type="text" required placeholder="מה בתכנון?" />
+          </div>
+          <div class="form-group grid-2">
+            <div>
+              <label class="label">תאריך</label>
+              <input id="ev-date" class="input" type="date" />
+            </div>
+            <div>
+              <label class="label">שעה (אופציונלי)</label>
+              <input id="ev-time" class="input" type="time" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="label">למי זה שייך?</label>
+            <div class="grid-3" style="grid-template-columns:repeat(4,1fr);">
+              <button type="button" class="chip ev-ass-btn" data-a="p1" onclick="setEvAssignee('p1')"></button>
+              <button type="button" class="chip ev-ass-btn" data-a="p2" onclick="setEvAssignee('p2')"></button>
+              <button type="button" class="chip ev-ass-btn" data-a="both" onclick="setEvAssignee('both')">שנינו</button>
+              <button type="button" class="chip ev-ass-btn" data-a="buddy" onclick="setEvAssignee('buddy')">באדי</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="label">הערות</label>
+            <textarea id="ev-notes" class="textarea" rows="2" placeholder="מיקום או פרטים..."></textarea>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button type="submit" class="btn btn-primary btn-block">שמור</button>
+            <button type="button" id="ev-delete-btn" class="btn btn-soft-red hidden" onclick="deleteEventItem()">מחק</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: BIRTHDAY ==================== -->
+    <div id="modal-birthday" class="modal-backdrop hidden" onclick="backdropClose(event, 'modal-birthday')">
+      <div class="modal-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+          <h3 id="bd-modal-title" class="sheet-title">🎂 יום הולדת חדש</h3>
+          <button type="button" class="icon-btn" onclick="closeModal('modal-birthday')">✕</button>
+        </div>
+        <form onsubmit="saveBirthdayForm(event)">
+          <input type="hidden" id="bd-id" />
+          <div class="form-group">
+            <label class="label">שם</label>
+            <input id="bd-name" class="input" type="text" required placeholder="למשל: אמא של אבלין" />
+          </div>
+          <div class="form-group grid-3">
+            <div>
+              <label class="label">יום</label>
+              <input id="bd-day" class="input" type="number" min="1" max="31" required placeholder="15" />
+            </div>
+            <div>
+              <label class="label">חודש</label>
+              <select id="bd-month" class="select">
+                <option value="1">ינואר</option><option value="2">פברואר</option><option value="3">מרץ</option>
+                <option value="4">אפריל</option><option value="5">מאי</option><option value="6">יוני</option>
+                <option value="7">יולי</option><option value="8">אוגוסט</option><option value="9">ספטמבר</option>
+                <option value="10">אוקטובר</option><option value="11">נובמבר</option><option value="12">דצמבר</option>
+              </select>
+            </div>
+            <div>
+              <label class="label">שנת לידה</label>
+              <input id="bd-year" class="input" type="number" min="1920" max="2026" placeholder="אופציונלי" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="label">תזכורת לפני יום ההולדת</label>
+            <div class="grid-2">
+              <button type="button" class="chip bd-rem-btn" data-r="0" onclick="toggleBdRem(0)">ביום עצמו</button>
+              <button type="button" class="chip bd-rem-btn" data-r="1" onclick="toggleBdRem(1)">יום לפני</button>
+              <button type="button" class="chip bd-rem-btn" data-r="3" onclick="toggleBdRem(3)">3 ימים לפני</button>
+              <button type="button" class="chip bd-rem-btn" data-r="7" onclick="toggleBdRem(7)">שבוע לפני</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="label">רעיונות למתנה / הערות</label>
+            <input id="bd-notes" class="input" type="text" placeholder="בושם, יין, פרחים..." />
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button type="submit" class="btn btn-purple btn-block">שמור יום הולדת</button>
+            <button type="button" id="bd-delete-btn" class="btn btn-soft-red hidden" onclick="deleteBirthdayItem()">מחק</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: CUSTOM SHIFT ==================== -->
+    <div id="modal-shift-custom" class="modal-backdrop hidden" onclick="backdropClose(event, 'modal-shift-custom')">
+      <div class="modal-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+          <h3 id="sh-custom-title" class="sheet-title">⏱️ משמרת מותאמת</h3>
+          <button type="button" class="icon-btn" onclick="closeModal('modal-shift-custom')">✕</button>
+        </div>
+        <form onsubmit="saveCustomShift(event)">
+          <input type="hidden" id="sh-custom-date" />
+          <div class="form-group">
+            <label class="label">שם המשמרת</label>
+            <input id="sh-custom-label" class="input" type="text" placeholder="למשל: תגבור / הדרכה" value="מותאם" />
+          </div>
+          <div class="form-group grid-2">
+            <div>
+              <label class="label">התחלה</label>
+              <input id="sh-custom-start" class="input" type="time" value="08:00" />
+            </div>
+            <div>
+              <label class="label">סיום</label>
+              <input id="sh-custom-end" class="input" type="time" value="16:00" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">שמור משמרת</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: SHIFT DEFAULT HOURS ==================== -->
+    <div id="modal-shift-hours" class="modal-backdrop hidden" onclick="backdropClose(event, 'modal-shift-hours')">
+      <div class="modal-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+          <h3 class="sheet-title">⚙️ שעות ברירת מחדל למשמרות</h3>
+          <button type="button" class="icon-btn" onclick="closeModal('modal-shift-hours')">✕</button>
+        </div>
+        <form onsubmit="saveShiftHours(event)">
+          <div class="form-group grid-3" style="align-items:center;">
+            <strong style="font-size:13px;">☀️ בוקר</strong>
+            <input id="sh-m-start" class="input" type="time" />
+            <input id="sh-m-end" class="input" type="time" />
+          </div>
+          <div class="form-group grid-3" style="align-items:center;">
+            <strong style="font-size:13px;">🌤️ צהריים</strong>
+            <input id="sh-a-start" class="input" type="time" />
+            <input id="sh-a-end" class="input" type="time" />
+          </div>
+          <div class="form-group grid-3" style="align-items:center;">
+            <strong style="font-size:13px;">🌙 לילה</strong>
+            <input id="sh-n-start" class="input" type="time" />
+            <input id="sh-n-end" class="input" type="time" />
+          </div>
+          <button type="submit" class="btn btn-dark btn-block">שמור הגדרות שעות</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: CHORE ==================== -->
+    <div id="modal-chore" class="modal-backdrop hidden" onclick="backdropClose(event, 'modal-chore')">
+      <div class="modal-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+          <h3 class="sheet-title">🏠 מטלה חדשה לבית</h3>
+          <button type="button" class="icon-btn" onclick="closeModal('modal-chore')">✕</button>
+        </div>
+        <form onsubmit="saveChoreForm(event)">
+          <div class="form-group">
+            <label class="label">שם המטלה</label>
+            <input id="ch-title" class="input" type="text" required placeholder="למשל: לנקות מקרר" />
+          </div>
+          <div class="form-group">
+            <label class="label">אחראי</label>
+            <div class="grid-3">
+              <button type="button" class="chip ch-ass-btn" data-a="p1" onclick="setChoreAssignee('p1')"></button>
+              <button type="button" class="chip ch-ass-btn" data-a="p2" onclick="setChoreAssignee('p2')"></button>
+              <button type="button" class="chip ch-ass-btn" data-a="both" onclick="setChoreAssignee('both')">שנינו</button>
+            </div>
+          </div>
+          <div class="form-group card-row" style="background:var(--bg);padding:10px 12px;border-radius:12px;">
+            <span style="font-size:13px;font-weight:700;">מטלה קבועה (ניתנת לאיפוס)</span>
+            <input id="ch-recurring" type="checkbox" checked style="width:18px;height:18px;" />
+          </div>
+          <button type="submit" class="btn btn-dark btn-block">הוסף מטלה</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: BUDDY WALK ==================== -->
+    <div id="modal-walk" class="modal-backdrop hidden" onclick="backdropClose(event, 'modal-walk')">
+      <div class="modal-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+          <h3 class="sheet-title">🐾 תיעוד טיול עם באדי</h3>
+          <button type="button" class="icon-btn" onclick="closeModal('modal-walk')">✕</button>
+        </div>
+        <form onsubmit="saveWalkForm(event)">
+          <div class="form-group">
+            <label class="label">מי הוציא?</label>
+            <div class="grid-3">
+              <button type="button" class="chip wk-who-btn" data-w="p1" onclick="setWalkWho('p1')"></button>
+              <button type="button" class="chip wk-who-btn" data-w="p2" onclick="setWalkWho('p2')"></button>
+              <button type="button" class="chip wk-who-btn" data-w="both" onclick="setWalkWho('both')">שנינו</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="label">סוג טיול</label>
+            <div class="chips-wrap">
+              <button type="button" class="chip wk-type-btn" data-t="קצר" onclick="setWalkType('קצר')">⚡ קצר</button>
+              <button type="button" class="chip wk-type-btn" data-t="רגיל" onclick="setWalkType('רגיל')">🐕 רגיל</button>
+              <button type="button" class="chip wk-type-btn" data-t="ארוך" onclick="setWalkType('ארוך')">🏃 ארוך</button>
+              <button type="button" class="chip wk-type-btn" data-t="פארק" onclick="setWalkType('פארק')">🌳 פארק</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="label">מה היה בטיול?</label>
+            <div class="grid-2">
+              <button type="button" class="chip" id="wk-flag-pee" onclick="toggleWalkFlag('pee')">💧 פיפי</button>
+              <button type="button" class="chip" id="wk-flag-poop" onclick="toggleWalkFlag('poop')">💩 קקי</button>
+              <button type="button" class="chip" id="wk-flag-food" onclick="toggleWalkFlag('food')">🍖 אוכל</button>
+              <button type="button" class="chip" id="wk-flag-meds" onclick="toggleWalkFlag('meds')">💊 ויטמינים/תרופה</button>
+            </div>
+          </div>
+          <div class="form-group grid-2">
+            <div>
+              <label class="label">שעה</label>
+              <input id="wk-time" class="input" type="time" required />
+            </div>
+            <div>
+              <label class="label">הערה</label>
+              <input id="wk-note" class="input" type="text" placeholder="שיחק בגינה..." />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-amber btn-block">שמור טיול 🐾</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: THINGS TO BUY ==================== -->
+    <div id="modal-tobuy" class="modal-backdrop hidden" onclick="backdropClose(event, 'modal-tobuy')">
+      <div class="modal-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+          <h3 class="sheet-title">🛍️ דבר שצריך לקנות</h3>
+          <button type="button" class="icon-btn" onclick="closeModal('modal-tobuy')">✕</button>
+        </div>
+        <form onsubmit="saveToBuyForm(event)">
+          <div class="form-group">
+            <label class="label">מה צריך לקנות?</label>
+            <input id="tb-title" class="input" type="text" required placeholder="למשל: רצועה לבאדי / מתנה" />
+          </div>
+          <div class="form-group grid-2">
+            <div>
+              <label class="label">קטגוריה</label>
+              <select id="tb-cat" class="select">
+                <option value="לבית">🏠 לבית</option>
+                <option value="לבאדי">🐾 לבאדי</option>
+                <option value="מתנות">🎁 מתנות</option>
+                <option value="אישי">✨ אישי</option>
+              </select>
+            </div>
+            <div>
+              <label class="label">מחיר משוער (₪)</label>
+              <input id="tb-price" class="input" type="number" min="0" placeholder="120" />
+            </div>
+          </div>
+          <div class="form-group card-row" style="background:var(--bg);padding:10px 12px;border-radius:12px;">
+            <span style="font-size:13px;font-weight:700;">🔥 סמן כדחוף</span>
+            <input id="tb-urgent" type="checkbox" style="width:18px;height:18px;" />
+          </div>
+          <button type="submit" class="btn btn-dark btn-block">הוסף לרשימה</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: SETTINGS ==================== -->
+    <div id="modal-settings" class="modal-backdrop hidden" onclick="backdropClose(event, 'modal-settings')">
+      <div class="modal-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+          <h3 class="sheet-title">⚙️ הגדרות וסנכרון</h3>
+          <button type="button" class="icon-btn" onclick="closeModal('modal-settings')">✕</button>
+        </div>
+
+        <div class="section-stack">
+          <!-- Names -->
+          <div class="card section-stack" style="gap:8px;background:var(--bg);box-shadow:none;">
+            <strong style="font-size:13px;">שמות בני הזוג</strong>
+            <div class="grid-2">
+              <input id="set-p1" class="input" style="background:#FFF;" type="text" placeholder="תומר" />
+              <input id="set-p2" class="input" style="background:#FFF;" type="text" placeholder="אבלין" />
+            </div>
+            <button type="button" class="btn btn-dark btn-sm" onclick="saveNames()">שמור שמות</button>
+          </div>
+
+          <!-- Room Code & Share Link -->
+          <div class="card section-stack" style="gap:8px;background:rgba(0,122,255,0.06);border-color:rgba(0,122,255,0.2);box-shadow:none;">
+            <div class="card-row">
+              <strong style="font-size:13px;">קוד מרחב משותף</strong>
+              <span id="set-room-code" style="font-family:monospace;font-size:14px;font-weight:800;color:var(--blue);background:#FFF;padding:4px 10px;border-radius:8px;"></span>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="copyShareLink()">🔗 העתק קישור לשיתוף עם אבלין</button>
+            <div style="display:flex;gap:6px;">
+              <input id="set-join-room" class="input" style="background:#FFF;font-family:monospace;" type="text" placeholder="קוד מרחב אחר..." />
+              <button type="button" class="btn btn-dark" onclick="joinRoom()">התחבר</button>
+            </div>
+          </div>
+
+          <!-- Standalone External Cloud Sync (Firebase Realtime DB REST URL) -->
+          <div class="card section-stack" style="gap:8px;background:var(--bg);box-shadow:none;">
+            <strong style="font-size:13px;">☁️ סנכרון ענן חיצוני (לאייפונים עצמאיים)</strong>
+            <div style="font-size:11px;color:var(--muted);line-height:1.4;">
+              הדביקו כאן כתובת Firebase Realtime Database כדי ששני האייפונים יסתנכרנו בזמן אמת גם כשמעלים ל-Netlify.
+            </div>
+            <input id="set-db-url" class="input" style="background:#FFF;direction:ltr;text-align:left;font-size:12px;" type="url" placeholder="https://my-home-default-rtdb.firebasedatabase.app" />
+            <div class="grid-2">
+              <button type="button" class="btn btn-primary btn-sm" onclick="saveAndTestDbUrl()">בדוק חיבור וסנכרן</button>
+              <button type="button" class="btn btn-soft-red btn-sm" onclick="clearDbUrl()">נתק ענן</button>
+            </div>
+            <div id="set-db-feedback" style="font-size:11px;font-weight:700;color:var(--muted);"></div>
+          </div>
+
+          <!-- Backup JSON -->
+          <div class="card section-stack" style="gap:8px;background:var(--bg);box-shadow:none;">
+            <strong style="font-size:13px;">💾 גיבוי ושחזור נתונים</strong>
+            <div class="grid-2">
+              <button type="button" class="btn btn-soft btn-sm" style="background:#FFF;" onclick="exportBackupJSON()">ייצוא גיבוי JSON</button>
+              <button type="button" class="btn btn-soft btn-sm" style="background:#FFF;" onclick="document.getElementById('import-json-file').click()">ייבוא גיבוי JSON</button>
+            </div>
+            <input id="import-json-file" type="file" accept=".json" class="hidden" onchange="importBackupJSON(event)" />
+          </div>
+
+          <!-- iPhone Home Screen Guide -->
+          <div class="card section-stack" style="gap:4px;background:var(--bg);box-shadow:none;font-size:12px;line-height:1.5;">
+            <strong>📱 איך להוסיף את Home למסך הבית באייפון:</strong>
+            <div>1. פתחו את הקישור ב-<strong>Safari</strong>.</div>
+            <div>2. לחצו על כפתור ה<strong>שיתוף</strong> למטה (ריבוע עם חץ למעלה).</div>
+            <div>3. בחרו <strong>״הוסף למסך הבית״</strong> ולחצו <strong>״הוסף״</strong>.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <!-- ==================== BULLETPROOF VANILLA JAVASCRIPT ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // =======================================================================
+      // 1. CONSTANTS & STATE
+      // =======================================================================
+      var HEBREW_MONTHS = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+      var HEBREW_DAYS = ['יום ראשון','יום שני','יום שלישי','יום רביעי','יום חמישי','יום שישי','שבת'];
+
+      var LS_ROOM_KEY = 'home_app_room_code';
+      var LS_DB_KEY = 'home_app_rtdb_url';
+      var LS_USER_KEY = 'home_app_active_user';
+
+      var roomCode = 'HOME24';
+      var customDbUrl = '';
+      var activePartner = 'p1';
+      var syncMode = 'local'; // 'local' | 'rtdb' | 'gemini'
+      var pollTimer = null;
+
+      // UI Navigation State
+      var currentTab = 'calendar';
+      var calSubTab = 'month';
+      var tasksSubTab = 'chores';
+      var shopSubTab = 'super';
+      var choreFilter = 'all';
+      var taskFilter = 'all';
+      var dismissedBanner = false;
+
+      // Calendar & Shifts View Dates
+      var now = new Date();
+      var viewYear = now.getFullYear();
+      var viewMonth = now.getMonth();
+      var selectedDateStr = formatISO(now);
+      var shiftYear = now.getFullYear();
+      var shiftMonth = now.getMonth();
+      var activeShiftBrush = 'morning';
+
+      // Form Temp States
+      var evFormType = 'event';
+      var evFormAssignee = 'both';
+      var choreFormAssignee = 'both';
+      var bdFormReminders = [0, 1, 7];
+      var walkFormState = { who: 'p1', type: 'רגיל', pee: true, poop: false, food: false, meds: false };
+
+      // Main Data Store
+      var store = createDefaultStore();
+
+      function createDefaultStore() {
+        var today = new Date();
+        var soon = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 3);
+        return {
+          updatedAt: Date.now(),
+          settings: { p1: 'תומר', p2: 'אבלין' },
+          shiftPresets: {
+            morning: { start: '07:00', end: '19:00', label: 'בוקר', icon: '☀️' },
+            afternoon: { start: '15:00', end: '23:00', label: 'צהריים', icon: '🌤️' },
+            night: { start: '19:00', end: '07:00', label: 'לילה', icon: '🌙' },
+            off: { start: '', end: '', label: 'חופש', icon: '🏖️' }
+          },
+          shifts: {},
+          events: [
+            { id: 'ev-1', type: 'event', title: 'דייט ערב זוגי 🍷', date: formatISO(today), time: '20:30', assignee: 'both', notes: 'להזמין מקום מראש', completed: false }
+          ],
+          birthdays: [
+            { id: 'bd-1', name: 'דוגמה: אמא של אבלין', day: soon.getDate(), month: soon.getMonth() + 1, year: '', notes: 'פרחים ועוגה', reminders: [0, 1, 3, 7] }
+          ],
+          chores: [
+            { id: 'ch-1', title: 'להוריד זבל', assignee: 'p1', recurring: true, completed: false },
+            { id: 'ch-2', title: 'כלים', assignee: 'both', recurring: true, completed: false }
+          ],
+          walks: [],
+          buddyNotes: [
+            { id: 'bn-1', title: 'לבדוק מלאי אוכל לבאדי', done: false }
+          ],
+          groceries: [
+            { id: 'gr-1', title: 'חלב', qty: '2', category: 'מוצרי חלב', done: false },
+            { id: 'gr-2', title: 'עגבניות שרי', qty: '1', category: 'ירקות ופירות', done: false }
+          ],
+          toBuy: [
+            { id: 'tb-1', title: 'חטיפים לבאדי', category: 'לבאדי', price: '45', urgent: false, done: false }
+          ],
+          notes: [
+            { id: 'nt-1', title: 'ברוכים הבאים ל-Home ✨', body: 'כאן תומר ואבלין יכולים להשאיר פתקים, רעיונות לדייטים ותזכורות.', tag: 'זוגיות', author: 'p1', pinned: true, createdAt: Date.now() }
+          ]
+        };
+      }
+
+      // =======================================================================
+      // 2. HELPERS
+      // =======================================================================
+      function formatISO(d) {
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+
+      function parseISO(str) {
+        if (!str) return null;
+        var p = str.split('-');
+        return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+      }
+
+      function formatHebrewDate(iso) {
+        var d = parseISO(iso);
+        if (!d) return '';
+        return HEBREW_DAYS[d.getDay()] + ', ' + d.getDate() + ' ב' + HEBREW_MONTHS[d.getMonth()];
+      }
+
+      function esc(str) {
+        if (str === null || str === undefined) return '';
+        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function uid(prefix) {
+        return (prefix || 'id') + '-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
+      }
+
+      function showToast(msg) {
+        var el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(window.__toastT);
+        window.__toastT = setTimeout(function () { el.classList.add('hidden'); }, 2500);
+      }
+
+      function personInfo(key) {
+        var s = store.settings || { p1: 'תומר', p2: 'אבלין' };
+        if (key === 'p1') return { name: s.p1, dot: 'dot-p1', badge: 'badge-p1', accent: 'accent-p1' };
+        if (key === 'p2') return { name: s.p2, dot: 'dot-p2', badge: 'badge-p2', accent: 'accent-p2' };
+        if (key === 'buddy') return { name: 'באדי', dot: 'dot-buddy', badge: 'badge-buddy', accent: 'accent-buddy' };
+        return { name: 'שנינו', dot: 'dot-both', badge: 'badge-both', accent: 'accent-both' };
+      }
+
+      function calcHours(start, end) {
+        if (!start || !end) return 0;
+        var sp = start.split(':').map(Number);
+        var ep = end.split(':').map(Number);
+        var mins = (ep[0] * 60 + ep[1]) - (sp[0] * 60 + sp[1]);
+        if (mins <= 0) mins += 24 * 60;
+        return Math.round((mins / 60) * 10) / 10;
+      }
+
+      function shiftMeta(type) {
+        if (type === 'morning') return { icon: '☀️', label: 'בוקר', cls: 'shift-morning' };
+        if (type === 'afternoon') return { icon: '🌤️', label: 'צהריים', cls: 'shift-afternoon' };
+        if (type === 'night') return { icon: '🌙', label: 'לילה', cls: 'shift-night' };
+        if (type === 'off') return { icon: '🏖️', label: 'חופש', cls: 'shift-off' };
+        return { icon: '⏱️', label: 'מותאם', cls: 'shift-custom' };
+      }
+
+      function daysUntilBday(day, month) {
+        var t = new Date();
+        t.setHours(0, 0, 0, 0);
+        var next = new Date(t.getFullYear(), month - 1, day);
+        if (next < t) next = new Date(t.getFullYear() + 1, month - 1, day);
+        return Math.round((next - t) / 86400000);
+      }
+
+      function formatElapsed(ts) {
+        var diff = Math.max(0, Date.now() - ts);
+        var mins = Math.floor(diff / 60000);
+        if (mins < 1) return 'ממש עכשיו';
+        if (mins < 60) return 'לפני ' + mins + ' דקות';
+        var hrs = Math.floor(mins / 60);
+        var rem = mins % 60;
+        if (hrs < 24) return 'לפני ' + hrs + ' שעות ו-' + rem + ' דקות';
+        var days = Math.floor(hrs / 24);
+        return days === 1 ? 'אתמול' : 'לפני ' + days + ' ימים';
+      }
+
+      function safeCopy(text) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      // =======================================================================
+      // 3. LOCALSTORAGE + DUAL CLOUD SYNC (RTDB REST + GEMINI FIREBASE)
+      // =======================================================================
+      function initConfigFromUrlAndStorage() {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var urlRoom = params.get('room') || params.get('space');
+          var urlDb = params.get('db');
+          if (urlRoom && urlRoom.trim().length >= 3) {
+            roomCode = urlRoom.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+            localStorage.setItem(LS_ROOM_KEY, roomCode);
+          } else {
+            var savedRoom = localStorage.getItem(LS_ROOM_KEY);
+            if (savedRoom) roomCode = savedRoom;
+            else localStorage.setItem(LS_ROOM_KEY, roomCode);
+          }
+
+          if (urlDb && urlDb.trim().indexOf('http') === 0) {
+            customDbUrl = urlDb.trim().replace(/\/+$/, '');
+            localStorage.setItem(LS_DB_KEY, customDbUrl);
+          } else {
+            var savedDb = localStorage.getItem(LS_DB_KEY);
+            if (savedDb) customDbUrl = savedDb.replace(/\/+$/, '');
+          }
+
+          var savedUser = localStorage.getItem(LS_USER_KEY);
+          if (savedUser === 'p1' || savedUser === 'p2') activePartner = savedUser;
+        } catch (e) {}
+      }
+
+      function loadFromLocal() {
+        try {
+          var raw = localStorage.getItem('home_app_data_' + roomCode);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            store = Object.assign(createDefaultStore(), parsed);
+            if (store.settings && store.settings.p2 === 'אוולין') store.settings.p2 = 'אבלין';
+          }
+        } catch (e) {}
+      }
+
+      function saveToLocal() {
+        try {
+          localStorage.setItem('home_app_data_' + roomCode, JSON.stringify(store));
+        } catch (e) {}
+      }
+
+      function updateSyncPill() {
+        var el = document.getElementById('sync-status-pill');
+        if (!el) return;
+        if (syncMode === 'rtdb' || syncMode === 'gemini') {
+          el.textContent = '🟢 מסונכרן • ' + roomCode;
+        } else {
+          el.textContent = '🟡 שמור במכשיר';
+        }
+      }
+
+      function persistStore() {
+        store.updatedAt = Date.now();
+        saveToLocal();
+        renderAll();
+
+        // Push to Standalone Firebase Realtime Database if configured
+        if (customDbUrl) {
+          fetch(customDbUrl + '/rooms/' + encodeURIComponent(roomCode) + '.json', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(store)
+          }).then(function (r) {
+            if (r.ok) { syncMode = 'rtdb'; updateSyncPill(); }
+          }).catch(function () {});
+        }
+
+        // Push to Gemini Sandbox Firestore if active
+        if (window.__geminiPush) {
+          window.__geminiPush(store);
+        }
+      }
+
+      function startRtdbPolling() {
+        if (pollTimer) clearInterval(pollTimer);
+        if (!customDbUrl) return;
+
+        function pull() {
+          fetch(customDbUrl + '/rooms/' + encodeURIComponent(roomCode) + '.json')
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (remote) {
+              syncMode = 'rtdb';
+              updateSyncPill();
+              if (remote && remote.updatedAt && remote.updatedAt > (store.updatedAt || 0)) {
+                store = Object.assign(createDefaultStore(), remote);
+                saveToLocal();
+                renderAll();
+              } else if (!remote) {
+                persistStore();
+              }
+            })
+            .catch(function () {});
+        }
+
+        pull();
+        pollTimer = setInterval(pull, 4000);
+      }
+
+      function tryInitGeminiFirebase() {
+        try {
+          if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
+          var cfg = JSON.parse(__firebase_config);
+          var gAppId = typeof __app_id !== 'undefined' ? __app_id : 'home-couple-app';
+
+          Promise.all([
+            import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js'),
+            import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js'),
+            import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js')
+          ]).then(function (mods) {
+            var fbApp = mods[0].initializeApp(cfg);
+            var auth = mods[1].getAuth(fbApp);
+            var db = mods[2].getFirestore(fbApp);
+            var authPromise = (typeof __initial_auth_token !== 'undefined' && __initial_auth_token)
+              ? mods[1].signInWithCustomToken(auth, __initial_auth_token)
+              : mods[1].signInAnonymously(auth);
+
+            authPromise.then(function () {
+              var docRef = mods[2].doc(db, 'artifacts', gAppId, 'public', 'data', 'couple_spaces', roomCode);
+              window.__geminiPush = function (data) {
+                mods[2].setDoc(docRef, data).catch(function () {});
+              };
+              mods[2].onSnapshot(docRef, function (snap) {
+                syncMode = 'gemini';
+                updateSyncPill();
+                if (snap.exists()) {
+                  var remote = snap.data();
+                  if ((remote.updatedAt || 0) > (store.updatedAt || 0)) {
+                    store = Object.assign(createDefaultStore(), remote);
+                    saveToLocal();
+                    renderAll();
+                  }
+                } else {
+                  mods[2].setDoc(docRef, store).catch(function () {});
+                }
+              }, function () {});
+            }).catch(function () {});
+          }).catch(function () {});
+        } catch (e) {}
+      }
+
+      // =======================================================================
+      // 4. RENDERING
+      // =======================================================================
+      function renderAll() {
+        renderHeader();
+        renderCalendar();
+        renderAgenda();
+        renderBirthdays();
+        renderShifts();
+        renderChores();
+        renderGeneralTasks();
+        renderBuddy();
+        renderGroceries();
+        renderToBuy();
+        renderNotes();
+      }
+
+      function renderHeader() {
+        var s = store.settings;
+        var p = personInfo(activePartner);
+        var btn = document.getElementById('active-user-btn');
+        btn.className = 'user-pill ' + activePartner;
+        document.getElementById('active-user-dot').className = 'dot ' + p.dot;
+        document.getElementById('active-user-label').textContent = 'אני: ' + p.name;
+
+        document.querySelectorAll('.lbl-p1').forEach(function (el) { el.textContent = s.p1; });
+        document.querySelectorAll('.lbl-p2').forEach(function (el) { el.textContent = s.p2; });
+
+        var nb = document.getElementById('note-author-badge');
+        if (nb) {
+          nb.textContent = 'כותב/ת: ' + p.name;
+          nb.className = 'badge ' + p.badge;
+        }
+        updateSyncPill();
+      }
+
+      // --- TAB 1A: CALENDAR ---
+      function renderCalendar() {
+        document.getElementById('cal-month-title').textContent = HEBREW_MONTHS[viewMonth] + ' ' + viewYear;
+        var grid = document.getElementById('cal-grid');
+        grid.innerHTML = '';
+
+        var firstDay = new Date(viewYear, viewMonth, 1).getDay();
+        var daysCount = new Date(viewYear, viewMonth + 1, 0).getDate();
+        var todayISO = formatISO(new Date());
+
+        var dotsMap = {};
+        (store.events || []).forEach(function (ev) {
+          if (!ev.date) return;
+          if (!dotsMap[ev.date]) dotsMap[ev.date] = {};
+          dotsMap[ev.date][ev.assignee || 'both'] = true;
+        });
+
+        for (var i = 0; i < firstDay; i++) {
+          grid.appendChild(document.createElement('div'));
+        }
+
+        for (var d = 1; d <= daysCount; d++) {
+          var iso = viewYear + '-' + String(viewMonth + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+          var shift = store.shifts && store.shifts[iso];
+          var hasBday = (store.birthdays || []).some(function (b) { return Number(b.day) === d && Number(b.month) === (viewMonth + 1); });
+          var dots = dotsMap[iso] || {};
+
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cal-day' + (iso === selectedDateStr ? ' selected' : (iso === todayISO ? ' today' : ''));
+          btn.setAttribute('data-iso', iso);
+          btn.onclick = (function (dateVal) {
+            return function () {
+              selectedDateStr = dateVal;
+              renderCalendar();
+              renderAgenda();
+            };
+          })(iso);
+
+          var dotsHtml = '';
+          ['p1', 'p2', 'both', 'buddy'].forEach(function (k) {
+            if (dots[k]) dotsHtml += '<span class="dot-' + k + '"></span>';
+          });
+          if (hasBday) dotsHtml += '<span class="dot-bday"></span>';
+
+          btn.innerHTML =
+            '<div>' + d + (hasBday ? ' <span style="font-size:9px;">🎂</span>' : '') + '</div>' +
+            '<div style="font-size:11px;min-height:14px;">' + (shift ? shiftMeta(shift.type).icon : '') + '</div>' +
+            '<div class="cal-dots">' + dotsHtml + '</div>';
+          grid.appendChild(btn);
+        }
+
+        // Upcoming birthday banner
+        var banner = document.getElementById('bday-banner');
+        var soonBdays = (store.birthdays || []).map(function (b) {
+          return Object.assign({}, b, { days: daysUntilBday(b.day, b.month) });
+        }).filter(function (b) { return b.days <= 7; }).sort(function (a, b) { return a.days - b.days; });
+
+        if (soonBdays.length && !dismissedBanner) {
+          var top = soonBdays[0];
+          var when = top.days === 0 ? 'היום! 🎉' : (top.days === 1 ? 'מחר!' : 'בעוד ' + top.days + ' ימים');
+          banner.className = 'card card-row';
+          banner.style.background = 'linear-gradient(135deg, #AF52DE, #FF2D55)';
+          banner.style.color = '#FFF';
+          banner.innerHTML =
+            '<div style="font-size:13px;font-weight:700;cursor:pointer;" onclick="setCalSubTab(\'birthdays\')">🎂 ' + when + ' יום הולדת ל' + esc(top.name) + '</div>' +
+            '<button type="button" style="color:#FFF;font-weight:800;font-size:14px;" onclick="dismissBdayBanner()">✕</button>';
+        } else {
+          banner.className = 'hidden';
+        }
+      }
+
+      function renderAgenda() {
+        document.getElementById('agenda-date-title').textContent = formatHebrewDate(selectedDateStr);
+        var dObj = parseISO(selectedDateStr);
+        var shift = store.shifts && store.shifts[selectedDateStr];
+        var bdays = (store.birthdays || []).filter(function (b) {
+          return dObj && Number(b.day) === dObj.getDate() && Number(b.month) === (dObj.getMonth() + 1);
+        });
+        var evs = (store.events || []).filter(function (e) { return e.date === selectedDateStr; })
+          .sort(function (a, b) { return (a.time || '99:99').localeCompare(b.time || '99:99'); });
+
+        var total = evs.length + bdays.length + (shift ? 1 : 0);
+        document.getElementById('agenda-date-sub').textContent = total ? (total + ' פריטים ליום זה') : 'יום פנוי';
+
+        var html = '';
+        if (shift) {
+          var sm = shiftMeta(shift.type);
+          var hrs = calcHours(shift.start, shift.end);
+          html += '<div class="card card-row">' +
+            '<div style="display:flex;align-items:center;gap:10px;">' +
+              '<div class="' + sm.cls + '" style="width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;">' + sm.icon + '</div>' +
+              '<div>' +
+                '<div style="font-size:13px;font-weight:800;">משמרת ' + esc(store.settings.p1) + ': ' + esc(shift.label || sm.label) + '</div>' +
+                '<div style="font-size:11px;color:var(--muted);">' + (shift.start && shift.end ? (shift.start + '–' + shift.end + ' (' + hrs + ' שעות)') : 'יום חופש') + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<button type="button" class="btn btn-soft-blue btn-sm" onclick="switchTab(\'shifts\')">ערוך</button>' +
+          '</div>';
+        }
+
+        bdays.forEach(function (b) {
+          html += '<div class="card card-row" style="background:rgba(175,82,222,0.08);border-color:rgba(175,82,222,0.22);">' +
+            '<div><div style="font-size:13px;font-weight:800;">🎂 יום הולדת ל' + esc(b.name) + '!</div>' +
+            (b.notes ? '<div style="font-size:11px;color:var(--muted);">' + esc(b.notes) + '</div>' : '') + '</div>' +
+            '<button type="button" class="btn btn-soft btn-sm" style="background:#FFF;color:var(--purple);" onclick="addGiftToBuy(\'' + b.id + '\')">🎁 מתנה</button>' +
+          '</div>';
+        });
+
+        evs.forEach(function (ev) { html += buildEventCard(ev); });
+
+        if (!html) html = '<div class="empty-box">🌤️ אין אירועים או משמרות ליום זה</div>';
+        document.getElementById('agenda-list').innerHTML = html;
+      }
+
+      function buildEventCard(ev) {
+        var p = personInfo(ev.assignee);
+        var isTask = ev.type === 'task';
+        return '<div class="card ' + p.accent + '" style="display:flex;align-items:flex-start;gap:10px;">' +
+          (isTask
+            ? '<button type="button" class="check-circle ' + (ev.completed ? 'done' : '') + '" onclick="toggleEventDone(\'' + ev.id + '\')">' + (ev.completed ? '✓' : '') + '</button>'
+            : '<div style="font-size:18px;line-height:1.2;">📅</div>') +
+          '<div style="flex:1;min-width:0;cursor:pointer;" onclick="openEventModal({ editId: \'' + ev.id + '\' })">' +
+            '<div class="card-row">' +
+              '<strong class="' + (ev.completed ? 'strike' : '') + '" style="font-size:14px;">' + esc(ev.title) + '</strong>' +
+              (ev.time ? '<span class="badge badge-gray">' + esc(ev.time) + '</span>' : '') +
+            '</div>' +
+            (ev.notes ? '<div style="font-size:12px;color:var(--muted);margin-top:3px;">' + esc(ev.notes) + '</div>' : '') +
+            '<div style="margin-top:6px;display:flex;gap:6px;align-items:center;">' +
+              '<span class="badge ' + p.badge + '">' + esc(p.name) + '</span>' +
+              (ev.date ? '<span style="font-size:11px;color:var(--muted);">' + esc(ev.date) + '</span>' : '') +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }
+
+      // --- TAB 1B: BIRTHDAYS ---
+      function renderBirthdays() {
+        var statusEl = document.getElementById('notif-status');
+        var notifBtn = document.getElementById('notif-btn');
+        try {
+          if ('Notification' in window && typeof Notification !== 'undefined') {
+            if (Notification.permission === 'granted') {
+              statusEl.textContent = 'התראות דפדפן פעילות ✅';
+              notifBtn.textContent = 'פעיל ✓';
+            } else if (Notification.permission === 'denied') {
+              statusEl.textContent = 'התראות חסומות בדפדפן (השתמשו ב-.ics)';
+              notifBtn.textContent = 'חסום';
+            } else {
+              statusEl.textContent = 'לחצו להפעלת תזכורות דפדפן';
+              notifBtn.textContent = 'הפעל התראות';
+            }
+          } else {
+            statusEl.textContent = 'באייפון Safari יש להשתמש בייצוא .ics ליומן';
+            notifBtn.classList.add('hidden');
+          }
+        } catch (e) {
+          statusEl.textContent = 'באייפון מומלץ לייצא ליומן (.ics)';
+          notifBtn.classList.add('hidden');
+        }
+
+        var list = (store.birthdays || []).map(function (b) {
+          var d = daysUntilBday(b.day, b.month);
+          var age = null;
+          if (b.year) {
+            var t = new Date(); t.setHours(0, 0, 0, 0);
+            var yr = t.getFullYear();
+            if (new Date(yr, b.month - 1, b.day) < t) yr++;
+            age = yr - Number(b.year);
+          }
+          return Object.assign({}, b, { days: d, age: age });
+        }).sort(function (a, b) { return a.days - b.days; });
+
+        var el = document.getElementById('birthdays-list');
+        if (!list.length) {
+          el.innerHTML = '<div class="empty-box">🎂 עדיין לא הוספתם ימי הולדת</div>';
+          return;
+        }
+
+        el.innerHTML = list.map(function (b) {
+          var pill = b.days === 0
+            ? '<span class="badge" style="background:var(--pink);color:#FFF;">היום! 🎉</span>'
+            : (b.days === 1
+              ? '<span class="badge" style="background:var(--amber);color:#FFF;">מחר!</span>'
+              : '<span class="badge" style="background:rgba(175,82,222,0.12);color:var(--purple);">בעוד ' + b.days + ' ימים</span>');
+
+          return '<div class="card section-stack" style="gap:8px;">' +
+            '<div class="card-row" style="align-items:flex-start;">' +
+              '<div style="cursor:pointer;flex:1;" onclick="openBirthdayModal(\'' + b.id + '\')">' +
+                '<div style="font-size:14px;font-weight:800;">' + esc(b.name) + (b.age ? ' <span style="font-size:12px;color:var(--muted);">(בן/בת ' + b.age + ')</span>' : '') + '</div>' +
+                '<div style="font-size:12px;color:var(--muted);margin-top:2px;">' + b.day + ' ב' + HEBREW_MONTHS[b.month - 1] + '</div>' +
+                (b.notes ? '<div style="font-size:12px;margin-top:4px;">💡 ' + esc(b.notes) + '</div>' : '') +
+              '</div>' +
+              pill +
+            '</div>' +
+            '<div class="grid-2">' +
+              '<button type="button" class="btn btn-soft btn-sm" onclick="addGiftToBuy(\'' + b.id + '\')">🎁 הוסף מתנה לקניות</button>' +
+              '<button type="button" class="btn btn-soft-blue btn-sm" onclick="exportSingleBirthdayICS(\'' + b.id + '\')">📅 ייצא לאייפון (.ics)</button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      // --- TAB 2: SHIFTS ---
+      function renderShifts() {
+        document.querySelectorAll('#shift-brush-bar .chip').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-brush') === activeShiftBrush);
+        });
+
+        var hints = {
+          morning: '☀️ בוקר (' + store.shiftPresets.morning.start + '–' + store.shiftPresets.morning.end + ') — לחץ על יום לשיבוץ',
+          afternoon: '🌤️ צהריים (' + store.shiftPresets.afternoon.start + '–' + store.shiftPresets.afternoon.end + ') — לחץ על יום לשיבוץ',
+          night: '🌙 לילה (' + store.shiftPresets.night.start + '–' + store.shiftPresets.night.end + ') — לחץ על יום לשיבוץ',
+          off: '🏖️ חופש — לחץ על יום לסימון חופש',
+          custom: '⏱️ מותאם — לחץ על יום לבחירת שעות מותאמות',
+          clear: '🗑️ נקה — לחץ על יום להסרת משמרת'
+        };
+        document.getElementById('shift-brush-hint').textContent = hints[activeShiftBrush] || '';
+        document.getElementById('shift-month-title').textContent = HEBREW_MONTHS[shiftMonth] + ' ' + shiftYear;
+
+        var grid = document.getElementById('shift-grid');
+        grid.innerHTML = '';
+        var firstDay = new Date(shiftYear, shiftMonth, 1).getDay();
+        var daysCount = new Date(shiftYear, shiftMonth + 1, 0).getDate();
+        var todayISO = formatISO(new Date());
+
+        var totalShifts = 0, totalHours = 0, nightShifts = 0;
+
+        for (var i = 0; i < firstDay; i++) grid.appendChild(document.createElement('div'));
+
+        for (var d = 1; d <= daysCount; d++) {
+          var iso = shiftYear + '-' + String(shiftMonth + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+          var sh = store.shifts && store.shifts[iso];
+          if (sh && sh.type !== 'off') {
+            totalShifts++;
+            totalHours += calcHours(sh.start, sh.end);
+            if (sh.type === 'night') nightShifts++;
+          }
+
+          var sm = sh ? shiftMeta(sh.type) : null;
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cal-day ' + (sm ? sm.cls : (iso === todayISO ? 'today' : ''));
+          btn.onclick = (function (dateVal) {
+            return function () { onShiftDayTap(dateVal); };
+          })(iso);
+
+          btn.innerHTML =
+            '<div>' + d + '</div>' +
+            '<div style="font-size:13px;">' + (sm ? sm.icon : '·') + '</div>' +
+            '<div style="font-size:9px;font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + (sh ? esc(sh.label || sm.label) : '') + '</div>';
+          grid.appendChild(btn);
+        }
+
+        document.getElementById('stat-shifts-total').textContent = totalShifts;
+        document.getElementById('stat-shifts-hours').textContent = Math.round(totalHours * 10) / 10;
+        document.getElementById('stat-shifts-night').textContent = nightShifts;
+      }
+
+      // --- TAB 3: CHORES & GENERAL TASKS ---
+      function renderChores() {
+        var labels = { all: 'הכל', p1: store.settings.p1, p2: store.settings.p2, both: 'שנינו' };
+        document.querySelectorAll('#chore-filter-bar .chip').forEach(function (btn) {
+          var k = btn.getAttribute('data-cf');
+          btn.textContent = labels[k];
+          btn.classList.toggle('active', choreFilter === k);
+        });
+
+        var list = (store.chores || []).filter(function (c) {
+          return choreFilter === 'all' || c.assignee === choreFilter;
+        }).sort(function (a, b) { return Number(!!a.completed) - Number(!!b.completed); });
+
+        var el = document.getElementById('chores-list');
+        if (!list.length) {
+          el.innerHTML = '<div class="empty-box">🏡 אין מטלות פתוחות</div>';
+          return;
+        }
+
+        el.innerHTML = list.map(function (c) {
+          var p = personInfo(c.assignee);
+          return '<div class="card ' + p.accent + '" style="display:flex;align-items:center;gap:10px;">' +
+            '<button type="button" class="check-circle ' + (c.completed ? 'done' : '') + '" onclick="toggleChore(\'' + c.id + '\')">' + (c.completed ? '✓' : '') + '</button>' +
+            '<div style="flex:1;min-width:0;">' +
+              '<div class="' + (c.completed ? 'strike' : '') + '" style="font-size:14px;font-weight:700;">' + esc(c.title) + '</div>' +
+              '<div style="margin-top:4px;display:flex;gap:6px;">' +
+                '<span class="badge ' + p.badge + '">' + esc(p.name) + '</span>' +
+                (c.recurring ? '<span class="badge badge-gray">↻ קבועה</span>' : '') +
+              '</div>' +
+            '</div>' +
+            '<button type="button" style="color:var(--muted);font-size:14px;padding:4px;" onclick="deleteChore(\'' + c.id + '\')">✕</button>' +
+          '</div>';
+        }).join('');
+      }
+
+      function renderGeneralTasks() {
+        var labels = { all: 'הכל', p1: store.settings.p1, p2: store.settings.p2, both: 'שנינו' };
+        document.querySelectorAll('#task-filter-bar .chip').forEach(function (btn) {
+          var k = btn.getAttribute('data-tf');
+          btn.textContent = labels[k];
+          btn.classList.toggle('active', taskFilter === k);
+        });
+
+        var todayISO = formatISO(new Date());
+        var tasks = (store.events || []).filter(function (e) {
+          return e.type === 'task' && (taskFilter === 'all' || e.assignee === taskFilter);
+        });
+
+        var groups = { today: [], upcoming: [], nodate: [], done: [] };
+        tasks.forEach(function (t) {
+          if (t.completed) groups.done.push(t);
+          else if (!t.date) groups.nodate.push(t);
+          else if (t.date <= todayISO) groups.today.push(t);
+          else groups.upcoming.push(t);
+        });
+
+        var sections = [
+          { title: '🔥 להיום', arr: groups.today },
+          { title: '🗓️ בקרוב', arr: groups.upcoming },
+          { title: '📌 ללא תאריך', arr: groups.nodate },
+          { title: '✅ הושלמו', arr: groups.done }
+        ];
+
+        var html = sections.filter(function (s) { return s.arr.length; }).map(function (s) {
+          return '<div class="section-title">' + s.title + ' (' + s.arr.length + ')</div>' +
+            s.arr.map(buildEventCard).join('');
+        }).join('');
+
+        document.getElementById('general-tasks-list').innerHTML = html || '<div class="empty-box">🎉 אין משימות פתוחות</div>';
+      }
+
+      // --- TAB 4: BUDDY ---
+      function renderBuddy() {
+        var todayISO = formatISO(new Date());
+        var sorted = (store.walks || []).slice().sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+        var todayCount = sorted.filter(function (w) { return w.dateStr === todayISO; }).length;
+        document.getElementById('buddy-today-count').textContent = todayCount;
+
+        if (sorted.length) {
+          var last = sorted[0];
+          document.getElementById('buddy-elapsed').textContent = 'טיול אחרון: ' + formatElapsed(last.ts);
+          document.getElementById('buddy-last-meta').textContent = 'הוציא/ה: ' + personInfo(last.who).name + ' • ' + last.type + ' (' + last.timeStr + ')';
+        } else {
+          document.getElementById('buddy-elapsed').textContent = 'עוד לא יצא היום';
+          document.getElementById('buddy-last-meta').textContent = 'לחצו למטה לתיעוד טיול עם באדי';
+        }
+
+        // Buddy Notes
+        var bnEl = document.getElementById('buddy-notes-list');
+        var bNotes = store.buddyNotes || [];
+        bnEl.innerHTML = bNotes.length ? bNotes.map(function (n) {
+          return '<div class="card-row" style="background:var(--bg);padding:8px 10px;border-radius:10px;">' +
+            '<button type="button" style="display:flex;align-items:center;gap:8px;flex:1;text-align:right;" onclick="toggleBuddyNote(\'' + n.id + '\')">' +
+              '<span class="check-circle ' + (n.done ? 'done' : '') + '" style="width:18px;height:18px;font-size:11px;">' + (n.done ? '✓' : '') + '</span>' +
+              '<span class="' + (n.done ? 'strike' : '') + '" style="font-size:13px;font-weight:600;">' + esc(n.title) + '</span>' +
+            '</button>' +
+            '<button type="button" style="color:var(--muted);padding:2px 6px;" onclick="deleteBuddyNote(\'' + n.id + '\')">✕</button>' +
+          '</div>';
+        }).join('') : '<div style="font-size:12px;color:var(--muted);text-align:center;">אין תזכורות טיפול פתוחות</div>';
+
+        // Walk History
+        var wlEl = document.getElementById('buddy-walks-list');
+        if (!sorted.length) {
+          wlEl.innerHTML = '<div class="empty-box">🐕 עדיין לא תועדו טיולים</div>';
+          return;
+        }
+
+        wlEl.innerHTML = sorted.slice(0, 25).map(function (w) {
+          var p = personInfo(w.who);
+          return '<div class="card card-row" style="align-items:flex-start;">' +
+            '<div>' +
+              '<div style="font-size:13px;font-weight:800;">טיול ' + esc(w.type) + ' <span style="color:var(--muted);font-weight:600;font-size:12px;">' + esc(w.timeStr) + ' • ' + (w.dateStr === todayISO ? 'היום' : esc(w.dateStr)) + '</span></div>' +
+              '<div class="chips-wrap" style="margin-top:6px;">' +
+                '<span class="badge ' + p.badge + '">' + esc(p.name) + '</span>' +
+                (w.pee ? '<span class="badge badge-p1">💧 פיפי</span>' : '') +
+                (w.poop ? '<span class="badge badge-buddy">💩 קקי</span>' : '') +
+                (w.food ? '<span class="badge badge-both">🍖 אוכל</span>' : '') +
+                (w.meds ? '<span class="badge" style="background:rgba(175,82,222,0.14);color:var(--purple);">💊 תרופה</span>' : '') +
+              '</div>' +
+              (w.note ? '<div style="font-size:12px;color:var(--muted);margin-top:4px;">' + esc(w.note) + '</div>' : '') +
+            '</div>' +
+            '<button type="button" style="color:var(--muted);padding:4px;" onclick="deleteWalk(\'' + w.id + '\')">✕</button>' +
+          '</div>';
+        }).join('');
+      }
+
+      // --- TAB 5: SHOPPING ---
+      function renderGroceries() {
+        var items = store.groceries || [];
+        var pending = items.filter(function (g) { return !g.done; }).length;
+        var done = items.length - pending;
+        document.getElementById('groc-summary').textContent = items.length ? (pending + ' לקנות • ' + done + ' בעגלה') : 'הרשימה ריקה';
+        document.getElementById('groc-clear-btn').classList.toggle('hidden', done === 0);
+
+        var el = document.getElementById('groc-list');
+        if (!items.length) {
+          el.innerHTML = '<div class="empty-box">🛒 אין מוצרים ברשימת הסופר</div>';
+          return;
+        }
+
+        var sorted = items.slice().sort(function (a, b) { return Number(!!a.done) - Number(!!b.done); });
+        el.innerHTML = sorted.map(function (g) {
+          return '<div class="card card-row" style="padding:11px 13px;cursor:pointer;" onclick="toggleGrocery(\'' + g.id + '\')">' +
+            '<div style="display:flex;align-items:center;gap:10px;flex:1;">' +
+              '<span class="check-circle ' + (g.done ? 'done' : '') + '" style="width:22px;height:22px;font-size:12px;">' + (g.done ? '✓' : '') + '</span>' +
+              '<div>' +
+                '<div class="' + (g.done ? 'strike' : '') + '" style="font-size:14px;font-weight:700;">' + esc(g.title) + (g.qty ? ' <span style="color:var(--blue);font-size:12px;">(' + esc(g.qty) + ')</span>' : '') + '</div>' +
+                '<div style="font-size:11px;color:var(--muted);">' + esc(g.category || 'שונות') + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<button type="button" style="color:var(--muted);padding:6px;" onclick="event.stopPropagation(); deleteGrocery(\'' + g.id + '\')">✕</button>' +
+          '</div>';
+        }).join('');
+      }
+
+      function renderToBuy() {
+        var items = (store.toBuy || []).slice().sort(function (a, b) { return Number(!!a.done) - Number(!!b.done); });
+        var total = items.filter(function (i) { return !i.done && i.price; }).reduce(function (sum, i) { return sum + (Number(i.price) || 0); }, 0);
+        document.getElementById('tobuy-total').textContent = '₪' + total.toLocaleString('he-IL');
+
+        var el = document.getElementById('tobuy-list');
+        if (!items.length) {
+          el.innerHTML = '<div class="empty-box">🛍️ אין דברים ברשימה</div>';
+          return;
+        }
+
+        el.innerHTML = items.map(function (i) {
+          return '<div class="card card-row" style="align-items:flex-start;">' +
+            '<div style="display:flex;align-items:flex-start;gap:10px;flex:1;">' +
+              '<button type="button" class="check-circle ' + (i.done ? 'done' : '') + '" onclick="toggleToBuy(\'' + i.id + '\')">' + (i.done ? '✓' : '') + '</button>' +
+              '<div>' +
+                '<div class="' + (i.done ? 'strike' : '') + '" style="font-size:14px;font-weight:700;">' + esc(i.title) + '</div>' +
+                '<div class="chips-wrap" style="margin-top:5px;">' +
+                  '<span class="badge badge-gray">' + esc(i.category || 'כללי') + '</span>' +
+                  (i.urgent ? '<span class="badge badge-urgent">🔥 דחוף</span>' : '') +
+                  (i.price ? '<span class="badge badge-p1">₪' + esc(i.price) + '</span>' : '') +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<button type="button" style="color:var(--muted);padding:4px;" onclick="deleteToBuy(\'' + i.id + '\')">✕</button>' +
+          '</div>';
+        }).join('');
+      }
+
+      // --- TAB 6: NOTES ---
+      function renderNotes() {
+        var items = (store.notes || []).slice().sort(function (a, b) {
+          if (!!b.pinned !== !!a.pinned) return Number(!!b.pinned) - Number(!!a.pinned);
+          return (b.createdAt || 0) - (a.createdAt || 0);
+        });
+
+        var el = document.getElementById('notes-list');
+        if (!items.length) {
+          el.innerHTML = '<div class="empty-box">📝 היומן מחכה לפתק הראשון שלכם</div>';
+          return;
+        }
+
+        el.innerHTML = items.map(function (n) {
+          var p = personInfo(n.author || 'p1');
+          var d = new Date(n.createdAt || Date.now());
+          var ts = d.getDate() + '/' + (d.getMonth() + 1) + ' • ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+          return '<div class="card section-stack" style="gap:6px;' + (n.pinned ? 'border-color:rgba(255,149,0,0.45);' : '') + '">' +
+            '<div class="card-row">' +
+              '<div style="display:flex;align-items:center;gap:6px;">' +
+                '<span class="badge ' + p.badge + '">' + esc(p.name) + '</span>' +
+                '<span style="font-size:11px;color:var(--muted);">' + ts + '</span>' +
+              '</div>' +
+              '<div style="display:flex;align-items:center;gap:6px;">' +
+                '<span class="badge badge-gray">' + esc(n.tag || 'כללי') + '</span>' +
+                '<button type="button" style="font-size:13px;" onclick="togglePinNote(\'' + n.id + '\')" title="נעץ">' + (n.pinned ? '📌' : '📍') + '</button>' +
+                '<button type="button" style="color:var(--muted);font-size:13px;" onclick="deleteNote(\'' + n.id + '\')">✕</button>' +
+              '</div>' +
+            '</div>' +
+            (n.title ? '<div style="font-size:14px;font-weight:800;">' + esc(n.title) + '</div>' : '') +
+            '<div style="font-size:13px;line-height:1.5;white-space:pre-line;">' + esc(n.body) + '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      // =======================================================================
+      // 5. GLOBAL INTERACTION HANDLERS (ATTACHED TO WINDOW)
+      // =======================================================================
+      window.switchTab = function (tab) {
+        currentTab = tab;
+        ['calendar', 'shifts', 'tasks', 'buddy', 'shopping', 'notes'].forEach(function (t) {
+          document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
+          document.getElementById('nav-' + t).classList.toggle('active', t === tab);
+        });
+        window.scrollTo(0, 0);
+      };
+
+      window.toggleActivePartner = function () {
+        activePartner = activePartner === 'p1' ? 'p2' : 'p1';
+        try { localStorage.setItem(LS_USER_KEY, activePartner); } catch (e) {}
+        renderHeader();
+        showToast('מחובר כעת בתור ' + personInfo(activePartner).name);
+      };
+
+      window.setCalSubTab = function (sub) {
+        calSubTab = sub;
+        document.getElementById('calsub-month').classList.toggle('active', sub === 'month');
+        document.getElementById('calsub-birthdays').classList.toggle('active', sub === 'birthdays');
+        document.getElementById('cal-panel-month').classList.toggle('hidden', sub !== 'month');
+        document.getElementById('cal-panel-birthdays').classList.toggle('hidden', sub !== 'birthdays');
+      };
+
+      window.setTasksSubTab = function (sub) {
+        tasksSubTab = sub;
+        document.getElementById('tsub-chores').classList.toggle('active', sub === 'chores');
+        document.getElementById('tsub-general').classList.toggle('active', sub === 'general');
+        document.getElementById('tasks-panel-chores').classList.toggle('hidden', sub !== 'chores');
+        document.getElementById('tasks-panel-general').classList.toggle('hidden', sub !== 'general');
+      };
+
+      window.setShopSubTab = function (sub) {
+        shopSubTab = sub;
+        document.getElementById('ssub-super').classList.toggle('active', sub === 'super');
+        document.getElementById('ssub-tobuy').classList.toggle('active', sub === 'tobuy');
+        document.getElementById('shop-panel-super').classList.toggle('hidden', sub !== 'super');
+        document.getElementById('shop-panel-tobuy').classList.toggle('hidden', sub !== 'tobuy');
+      };
+
+      window.changeCalMonth = function (delta) {
+        viewMonth += delta;
+        if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+        if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+        renderCalendar();
+      };
+
+      window.goToday = function () {
+        var t = new Date();
+        viewYear = t.getFullYear();
+        viewMonth = t.getMonth();
+        selectedDateStr = formatISO(t);
+        renderCalendar();
+        renderAgenda();
+      };
+
+      window.dismissBdayBanner = function () {
+        dismissedBanner = true;
+        renderCalendar();
+      };
+
+      // Modals
+      window.closeModal = function (id) {
+        document.getElementById(id).classList.add('hidden');
+      };
+
+      window.backdropClose = function (e, id) {
+        if (e.target && e.target.id === id) closeModal(id);
+      };
+
+      // --- Events / Tasks ---
+      window.openEventModal = function (opts) {
+        opts = opts || {};
+        var editItem = opts.editId ? (store.events || []).find(function (x) { return x.id === opts.editId; }) : null;
+        document.getElementById('ev-id').value = editItem ? editItem.id : '';
+        document.getElementById('ev-modal-title').textContent = editItem ? 'עריכת פריט' : 'הוספת אירוע / משימה';
+        document.getElementById('ev-title').value = editItem ? editItem.title : '';
+        document.getElementById('ev-date').value = editItem ? (editItem.date || '') : (opts.noDate ? '' : selectedDateStr);
+        document.getElementById('ev-time').value = editItem ? (editItem.time || '') : '';
+        document.getElementById('ev-notes').value = editItem ? (editItem.notes || '') : '';
+        document.getElementById('ev-delete-btn').classList.toggle('hidden', !editItem);
+
+        setEvFormType(editItem ? editItem.type : (opts.defaultType || 'event'));
+        setEvAssignee(editItem ? editItem.assignee : activePartner);
+        document.getElementById('modal-event').classList.remove('hidden');
+      };
+
+      window.setEvFormType = function (t) {
+        evFormType = t;
+        document.getElementById('ev-type-event').classList.toggle('active', t === 'event');
+        document.getElementById('ev-type-task').classList.toggle('active', t === 'task');
+      };
+
+      window.setEvAssignee = function (a) {
+        evFormAssignee = a;
+        var map = { p1: store.settings.p1, p2: store.settings.p2, both: 'שנינו', buddy: 'באדי' };
+        document.querySelectorAll('.ev-ass-btn').forEach(function (btn) {
+          var k = btn.getAttribute('data-a');
+          btn.textContent = map[k];
+          btn.classList.toggle('active', k === a);
+        });
+      };
+
+      window.saveEventForm = function (e) {
+        e.preventDefault();
+        var id = document.getElementById('ev-id').value;
+        var item = {
+          id: id || uid('ev'),
+          type: evFormType,
+          title: document.getElementById('ev-title').value.trim(),
+          date: document.getElementById('ev-date').value,
+          time: document.getElementById('ev-time').value,
+          assignee: evFormAssignee,
+          notes: document.getElementById('ev-notes').value.trim(),
+          completed: false
+        };
+        if (id) {
+          var idx = store.events.findIndex(function (x) { return x.id === id; });
+          if (idx > -1) {
+            item.completed = !!store.events[idx].completed;
+            store.events[idx] = item;
+          }
+        } else {
+          store.events.push(item);
+        }
+        closeModal('modal-event');
+        persistStore();
+        showToast('נשמר בהצלחה ✓');
+      };
+
+      window.deleteEventItem = function () {
+        var id = document.getElementById('ev-id').value;
+        store.events = (store.events || []).filter(function (x) { return x.id !== id; });
+        closeModal('modal-event');
+        persistStore();
+        showToast('נמחק');
+      };
+
+      window.toggleEventDone = function (id) {
+        var it = (store.events || []).find(function (x) { return x.id === id; });
+        if (it) { it.completed = !it.completed; persistStore(); }
+      };
+
+      // --- Birthdays & ICS ---
+      window.openBirthdayModal = function (editId) {
+        var b = editId ? (store.birthdays || []).find(function (x) { return x.id === editId; }) : null;
+        document.getElementById('bd-id').value = b ? b.id : '';
+        document.getElementById('bd-modal-title').textContent = b ? 'עריכת יום הולדת' : '🎂 יום הולדת חדש';
+        document.getElementById('bd-name').value = b ? b.name : '';
+        document.getElementById('bd-day').value = b ? b.day : '';
+        document.getElementById('bd-month').value = b ? b.month : (new Date().getMonth() + 1);
+        document.getElementById('bd-year').value = b ? (b.year || '') : '';
+        document.getElementById('bd-notes').value = b ? (b.notes || '') : '';
+        document.getElementById('bd-delete-btn').classList.toggle('hidden', !b);
+        bdFormReminders = b && Array.isArray(b.reminders) ? b.reminders.slice() : [0, 1, 7];
+        refreshBdRemButtons();
+        document.getElementById('modal-birthday').classList.remove('hidden');
+      };
+
+      function refreshBdRemButtons() {
+        document.querySelectorAll('.bd-rem-btn').forEach(function (btn) {
+          var r = Number(btn.getAttribute('data-r'));
+          btn.classList.toggle('active', bdFormReminders.indexOf(r) > -1);
+        });
+      }
+
+      window.toggleBdRem = function (r) {
+        var idx = bdFormReminders.indexOf(r);
+        if (idx > -1) bdFormReminders.splice(idx, 1);
+        else bdFormReminders.push(r);
+        refreshBdRemButtons();
+      };
+
+      window.saveBirthdayForm = function (e) {
+        e.preventDefault();
+        var id = document.getElementById('bd-id').value;
+        var item = {
+          id: id || uid('bd'),
+          name: document.getElementById('bd-name').value.trim(),
+          day: Number(document.getElementById('bd-day').value),
+          month: Number(document.getElementById('bd-month').value),
+          year: document.getElementById('bd-year').value.trim(),
+          notes: document.getElementById('bd-notes').value.trim(),
+          reminders: bdFormReminders.slice()
+        };
+        if (id) {
+          var idx = store.birthdays.findIndex(function (x) { return x.id === id; });
+          if (idx > -1) store.birthdays[idx] = item;
+        } else {
+          store.birthdays.push(item);
+        }
+        closeModal('modal-birthday');
+        persistStore();
+        showToast('יום ההולדת נשמר 🎂');
+      };
+
+      window.deleteBirthdayItem = function () {
+        var id = document.getElementById('bd-id').value;
+        store.birthdays = (store.birthdays || []).filter(function (x) { return x.id !== id; });
+        closeModal('modal-birthday');
+        persistStore();
+        showToast('יום ההולדת נמחק');
+      };
+
+      window.addGiftToBuy = function (bdId) {
+        var b = (store.birthdays || []).find(function (x) { return x.id === bdId; });
+        if (!b) return;
+        store.toBuy.push({
+          id: uid('tb'),
+          title: 'מתנה ליום הולדת של ' + b.name,
+          category: 'מתנות',
+          price: '',
+          urgent: true,
+          done: false
+        });
+        persistStore();
+        showToast('נוסף לרשימת הקניות 🎁');
+      };
+
+      window.requestNotifications = function () {
+        try {
+          if (!('Notification' in window) || typeof Notification === 'undefined') {
+            showToast('באייפון השתמשו בייצוא .ics ליומן');
+            return;
+          }
+          Notification.requestPermission().then(function (perm) {
+            renderBirthdays();
+            showToast(perm === 'granted' ? 'התראות הופעלו 🔔' : 'לא ניתנה הרשאה');
+          });
+        } catch (e) {
+          showToast('באייפון השתמשו בייצוא .ics ליומן');
+        }
+      };
+
+      function buildICS(arr) {
+        var yr = new Date().getFullYear();
+        var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//HomeApp//HE', 'CALSCALE:GREGORIAN'];
+        arr.forEach(function (b) {
+          var dt = yr + String(b.month).padStart(2, '0') + String(b.day).padStart(2, '0');
+          lines.push('BEGIN:VEVENT');
+          lines.push('UID:' + b.id + '@homeapp');
+          lines.push('DTSTART;VALUE=DATE:' + dt);
+          lines.push('RRULE:FREQ=YEARLY');
+          lines.push('SUMMARY:🎂 יום הולדת ל' + b.name);
+          if (b.notes) lines.push('DESCRIPTION:' + b.notes);
+          var rems = (b.reminders && b.reminders.length) ? b.reminders : [0, 1];
+          rems.forEach(function (d) {
+            lines.push('BEGIN:VALARM');
+            lines.push('ACTION:DISPLAY');
+            lines.push('DESCRIPTION:תזכורת יום הולדת ל' + b.name);
+            lines.push(d === 0 ? 'TRIGGER:PT9H' : 'TRIGGER:-P' + d + 'D');
+            lines.push('END:VALARM');
+          });
+          lines.push('END:VEVENT');
+        });
+        lines.push('END:VCALENDAR');
+        return lines.join('\r\n');
+      }
+
+      function downloadFile(filename, content, mime) {
+        var blob = new Blob([content], { type: mime });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
+
+      window.exportSingleBirthdayICS = function (id) {
+        var b = (store.birthdays || []).find(function (x) { return x.id === id; });
+        if (!b) return;
+        downloadFile('birthday.ics', buildICS([b]), 'text/calendar;charset=utf-8');
+        showToast('קובץ .ics ירד — פתחו להוספה ליומן 📅');
+      };
+
+      window.exportAllBirthdaysICS = function () {
+        if (!(store.birthdays || []).length) { showToast('אין ימי הולדת לייצוא'); return; }
+        downloadFile('home_birthdays.ics', buildICS(store.birthdays), 'text/calendar;charset=utf-8');
+        showToast('כל ימי ההולדת יוצאו ל-.ics 📅');
+      };
+
+      // --- Shifts ---
+      window.setShiftBrush = function (b) {
+        activeShiftBrush = b;
+        renderShifts();
+      };
+
+      window.changeShiftMonth = function (delta) {
+        shiftMonth += delta;
+        if (shiftMonth < 0) { shiftMonth = 11; shiftYear--; }
+        if (shiftMonth > 11) { shiftMonth = 0; shiftYear++; }
+        renderShifts();
+      };
+
+      function onShiftDayTap(iso) {
+        if (!store.shifts) store.shifts = {};
+        if (activeShiftBrush === 'clear') {
+          delete store.shifts[iso];
+          persistStore();
+          return;
+        }
+        if (activeShiftBrush === 'custom') {
+          var existing = store.shifts[iso];
+          document.getElementById('sh-custom-date').value = iso;
+          document.getElementById('sh-custom-title').textContent = '⏱️ משמרת ל-' + formatHebrewDate(iso);
+          document.getElementById('sh-custom-label').value = existing ? (existing.label || 'מותאם') : 'מותאם';
+          document.getElementById('sh-custom-start').value = existing ? (existing.start || '08:00') : '08:00';
+          document.getElementById('sh-custom-end').value = existing ? (existing.end || '16:00') : '16:00';
+          document.getElementById('modal-shift-custom').classList.remove('hidden');
+          return;
+        }
+        // Toggle same shift off if tapped again, otherwise paint
+        if (store.shifts[iso] && store.shifts[iso].type === activeShiftBrush) {
+          delete store.shifts[iso];
+        } else {
+          var pr = store.shiftPresets[activeShiftBrush];
+          store.shifts[iso] = { type: activeShiftBrush, label: pr.label, start: pr.start, end: pr.end };
+        }
+        persistStore();
+      }
+
+      window.saveCustomShift = function (e) {
+        e.preventDefault();
+        var iso = document.getElementById('sh-custom-date').value;
+        store.shifts[iso] = {
+          type: 'custom',
+          label: document.getElementById('sh-custom-label').value.trim() || 'מותאם',
+          start: document.getElementById('sh-custom-start').value,
+          end: document.getElementById('sh-custom-end').value
+        };
+        closeModal('modal-shift-custom');
+        persistStore();
+        showToast('המשמרת נשמרה ✓');
+      };
+
+      window.clearShiftMonth = function () {
+        var prefix = shiftYear + '-' + String(shiftMonth + 1).padStart(2, '0') + '-';
+        Object.keys(store.shifts || {}).forEach(function (k) {
+          if (k.indexOf(prefix) === 0) delete store.shifts[k];
+        });
+        persistStore();
+        showToast('משמרות החודש נוקו');
+      };
+
+      window.openShiftHoursModal = function () {
+        document.getElementById('sh-m-start').value = store.shiftPresets.morning.start;
+        document.getElementById('sh-m-end').value = store.shiftPresets.morning.end;
+        document.getElementById('sh-a-start').value = store.shiftPresets.afternoon.start;
+        document.getElementById('sh-a-end').value = store.shiftPresets.afternoon.end;
+        document.getElementById('sh-n-start').value = store.shiftPresets.night.start;
+        document.getElementById('sh-n-end').value = store.shiftPresets.night.end;
+        document.getElementById('modal-shift-hours').classList.remove('hidden');
+      };
+
+      window.saveShiftHours = function (e) {
+        e.preventDefault();
+        store.shiftPresets.morning.start = document.getElementById('sh-m-start').value;
+        store.shiftPresets.morning.end = document.getElementById('sh-m-end').value;
+        store.shiftPresets.afternoon.start = document.getElementById('sh-a-start').value;
+        store.shiftPresets.afternoon.end = document.getElementById('sh-a-end').value;
+        store.shiftPresets.night.start = document.getElementById('sh-n-start').value;
+        store.shiftPresets.night.end = document.getElementById('sh-n-end').value;
+        closeModal('modal-shift-hours');
+        persistStore();
+        showToast('שעות ברירת המחדל עודכנו ✓');
+      };
+
+      // --- Chores ---
+      window.setChoreFilter = function (f) { choreFilter = f; renderChores(); };
+      window.setTaskFilter = function (f) { taskFilter = f; renderGeneralTasks(); };
+
+      window.quickAddChore = function (title) {
+        store.chores.push({ id: uid('ch'), title: title, assignee: activePartner, recurring: true, completed: false });
+        persistStore();
+        showToast('נוספה מטלה: ' + title);
+      };
+
+      window.openChoreModal = function () {
+        document.getElementById('ch-title').value = '';
+        document.getElementById('ch-recurring').checked = true;
+        setChoreAssignee(activePartner);
+        document.getElementById('modal-chore').classList.remove('hidden');
+      };
+
+      window.setChoreAssignee = function (a) {
+        choreFormAssignee = a;
+        var map = { p1: store.settings.p1, p2: store.settings.p2, both: 'שנינו' };
+        document.querySelectorAll('.ch-ass-btn').forEach(function (btn) {
+          var k = btn.getAttribute('data-a');
+          btn.textContent = map[k];
+          btn.classList.toggle('active', k === a);
+        });
+      };
+
+      window.saveChoreForm = function (e) {
+        e.preventDefault();
+        store.chores.push({
+          id: uid('ch'),
+          title: document.getElementById('ch-title').value.trim(),
+          assignee: choreFormAssignee,
+          recurring: document.getElementById('ch-recurring').checked,
+          completed: false
+        });
+        closeModal('modal-chore');
+        persistStore();
+        showToast('המטלה נוספה ✓');
+      };
+
+      window.toggleChore = function (id) {
+        var c = store.chores.find(function (x) { return x.id === id; });
+        if (c) { c.completed = !c.completed; persistStore(); }
+      };
+
+      window.deleteChore = function (id) {
+        store.chores = store.chores.filter(function (x) { return x.id !== id; });
+        persistStore();
+      };
+
+      window.resetRecurringChores = function () {
+        store.chores.forEach(function (c) { if (c.recurring) c.completed = false; });
+        persistStore();
+        showToast('המטלות הקבועות אופסו ↻');
+      };
+
+      // --- Buddy ---
+      window.openWalkModal = function () {
+        var d = new Date();
+        document.getElementById('wk-time').value = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+        document.getElementById('wk-note').value = '';
+        walkFormState = { who: activePartner, type: 'רגיל', pee: true, poop: false, food: false, meds: false };
+        refreshWalkFormUI();
+        document.getElementById('modal-walk').classList.remove('hidden');
+      };
+
+      function refreshWalkFormUI() {
+        var map = { p1: store.settings.p1, p2: store.settings.p2, both: 'שנינו' };
+        document.querySelectorAll('.wk-who-btn').forEach(function (btn) {
+          var k = btn.getAttribute('data-w');
+          btn.textContent = map[k];
+          btn.classList.toggle('active', k === walkFormState.who);
+        });
+        document.querySelectorAll('.wk-type-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-t') === walkFormState.type);
+        });
+        ['pee', 'poop', 'food', 'meds'].forEach(function (f) {
+          document.getElementById('wk-flag-' + f).classList.toggle('active', !!walkFormState[f]);
+        });
+      }
+
+      window.setWalkWho = function (w) { walkFormState.who = w; refreshWalkFormUI(); };
+      window.setWalkType = function (t) { walkFormState.type = t; refreshWalkFormUI(); };
+      window.toggleWalkFlag = function (f) { walkFormState[f] = !walkFormState[f]; refreshWalkFormUI(); };
+
+      window.saveWalkForm = function (e) {
+        e.preventDefault();
+        var tStr = document.getElementById('wk-time').value;
+        var nowD = new Date();
+        var parts = tStr.split(':');
+        if (parts.length === 2) nowD.setHours(Number(parts[0]), Number(parts[1]), 0, 0);
+        store.walks.unshift({
+          id: uid('wk'),
+          who: walkFormState.who,
+          type: walkFormState.type,
+          pee: walkFormState.pee,
+          poop: walkFormState.poop,
+          food: walkFormState.food,
+          meds: walkFormState.meds,
+          note: document.getElementById('wk-note').value.trim(),
+          timeStr: tStr,
+          dateStr: formatISO(new Date()),
+          ts: nowD.getTime()
+        });
+        closeModal('modal-walk');
+        persistStore();
+        showToast('הטיול עם באדי תועד 🐾');
+      };
+
+      window.deleteWalk = function (id) {
+        store.walks = store.walks.filter(function (x) { return x.id !== id; });
+        persistStore();
+      };
+
+      window.addBuddyNote = function (e) {
+        e.preventDefault();
+        var inp = document.getElementById('buddy-note-input');
+        if (!inp.value.trim()) return;
+        store.buddyNotes.push({ id: uid('bn'), title: inp.value.trim(), done: false });
+        inp.value = '';
+        persistStore();
+      };
+
+      window.toggleBuddyNote = function (id) {
+        var n = store.buddyNotes.find(function (x) { return x.id === id; });
+        if (n) { n.done = !n.done; persistStore(); }
+      };
+
+      window.deleteBuddyNote = function (id) {
+        store.buddyNotes = store.buddyNotes.filter(function (x) { return x.id !== id; });
+        persistStore();
+      };
+
+      // --- Shopping ---
+      window.addGrocery = function (e) {
+        e.preventDefault();
+        var title = document.getElementById('groc-title').value.trim();
+        if (!title) return;
+        store.groceries.unshift({
+          id: uid('gr'),
+          title: title,
+          qty: document.getElementById('groc-qty').value.trim(),
+          category: document.getElementById('groc-cat').value,
+          done: false
+        });
+        document.getElementById('groc-title').value = '';
+        document.getElementById('groc-qty').value = '';
+        persistStore();
+      };
+
+      window.toggleGrocery = function (id) {
+        var g = store.groceries.find(function (x) { return x.id === id; });
+        if (g) { g.done = !g.done; persistStore(); }
+      };
+
+      window.deleteGrocery = function (id) {
+        store.groceries = store.groceries.filter(function (x) { return x.id !== id; });
+        persistStore();
+      };
+
+      window.clearDoneGroceries = function () {
+        store.groceries = store.groceries.filter(function (x) { return !x.done; });
+        persistStore();
+        showToast('הפריטים שנקנו נוקו 🛒');
+      };
+
+      window.openToBuyModal = function () {
+        document.getElementById('tb-title').value = '';
+        document.getElementById('tb-price').value = '';
+        document.getElementById('tb-urgent').checked = false;
+        document.getElementById('modal-tobuy').classList.remove('hidden');
+      };
+
+      window.saveToBuyForm = function (e) {
+        e.preventDefault();
+        store.toBuy.unshift({
+          id: uid('tb'),
+          title: document.getElementById('tb-title').value.trim(),
+          category: document.getElementById('tb-cat').value,
+          price: document.getElementById('tb-price').value.trim(),
+          urgent: document.getElementById('tb-urgent').checked,
+          done: false
+        });
+        closeModal('modal-tobuy');
+        persistStore();
+        showToast('נוסף לרשימה 🛍️');
+      };
+
+      window.toggleToBuy = function (id) {
+        var i = store.toBuy.find(function (x) { return x.id === id; });
+        if (i) { i.done = !i.done; persistStore(); }
+      };
+
+      window.deleteToBuy = function (id) {
+        store.toBuy = store.toBuy.filter(function (x) { return x.id !== id; });
+        persistStore();
+      };
+
+      // --- Notes ---
+      window.addJournalNote = function (e) {
+        e.preventDefault();
+        var body = document.getElementById('note-body').value.trim();
+        if (!body) return;
+        store.notes.unshift({
+          id: uid('nt'),
+          title: document.getElementById('note-title').value.trim(),
+          body: body,
+          tag: document.getElementById('note-tag').value,
+          author: activePartner,
+          pinned: false,
+          createdAt: Date.now()
+        });
+        document.getElementById('note-title').value = '';
+        document.getElementById('note-body').value = '';
+        persistStore();
+        showToast('הפתק פורסם 💌');
+      };
+
+      window.togglePinNote = function (id) {
+        var n = store.notes.find(function (x) { return x.id === id; });
+        if (n) { n.pinned = !n.pinned; persistStore(); }
+      };
+
+      window.deleteNote = function (id) {
+        store.notes = store.notes.filter(function (x) { return x.id !== id; });
+        persistStore();
+      };
+
+      // --- Settings ---
+      window.openSettingsModal = function () {
+        document.getElementById('set-p1').value = store.settings.p1;
+        document.getElementById('set-p2').value = store.settings.p2;
+        document.getElementById('set-room-code').textContent = roomCode;
+        document.getElementById('set-join-room').value = '';
+        document.getElementById('set-db-url').value = customDbUrl;
+        document.getElementById('set-db-feedback').textContent = customDbUrl ? 'מחובר לכתובת ענן ✓' : 'כרגע פועל במצב שמירה מקומית במכשיר';
+        document.getElementById('modal-settings').classList.remove('hidden');
+      };
+
+      window.saveNames = function () {
+        var p1 = document.getElementById('set-p1').value.trim() || 'תומר';
+        var p2 = document.getElementById('set-p2').value.trim() || 'אבלין';
+        store.settings.p1 = p1;
+        store.settings.p2 = p2;
+        persistStore();
+        showToast('השמות עודכנו ✓');
+      };
+
+      window.copyShareLink = function () {
+        var base = window.location.origin + window.location.pathname;
+        var link = base + '?room=' + encodeURIComponent(roomCode);
+        if (customDbUrl) link += '&db=' + encodeURIComponent(customDbUrl);
+        safeCopy(link);
+        showToast('הקישור הועתק — שלחו לאבלין 🔗');
+      };
+
+      window.joinRoom = function () {
+        var code = document.getElementById('set-join-room').value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+        if (code.length < 3) { showToast('נא להזין קוד תקין'); return; }
+        roomCode = code;
+        try { localStorage.setItem(LS_ROOM_KEY, roomCode); } catch (e) {}
+        loadFromLocal();
+        renderAll();
+        if (customDbUrl) startRtdbPolling();
+        closeModal('modal-settings');
+        showToast('מחובר למרחב ' + roomCode);
+      };
+
+      window.saveAndTestDbUrl = function () {
+        var val = document.getElementById('set-db-url').value.trim().replace(/\/+$/, '');
+        var fb = document.getElementById('set-db-feedback');
+        if (!val || val.indexOf('https://') !== 0) {
+          fb.textContent = 'נא להזין כתובת https תקינה של Firebase Realtime DB';
+          return;
+        }
+        fb.textContent = 'בודק חיבור...';
+        fetch(val + '/rooms/' + encodeURIComponent(roomCode) + '.json')
+          .then(function (r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.json();
+          })
+          .then(function (remote) {
+            customDbUrl = val;
+            try { localStorage.setItem(LS_DB_KEY, customDbUrl); } catch (e) {}
+            syncMode = 'rtdb';
+            if (remote && remote.updatedAt && remote.updatedAt > (store.updatedAt || 0)) {
+              store = Object.assign(createDefaultStore(), remote);
+              saveToLocal();
+              renderAll();
+            } else {
+              persistStore();
+            }
+            startRtdbPolling();
+            fb.textContent = '🟢 מחובר ומסונכרן בהצלחה!';
+            showToast('הסנכרון לענן הופעל 🟢');
+          })
+          .catch(function () {
+            fb.textContent = '❌ לא הצלחנו להתחבר. בדקו שהכתובת והרשאות ה-Rules פתוחות.';
+          });
+      };
+
+      window.clearDbUrl = function () {
+        customDbUrl = '';
+        if (pollTimer) clearInterval(pollTimer);
+        try { localStorage.removeItem(LS_DB_KEY); } catch (e) {}
+        syncMode = 'local';
+        updateSyncPill();
+        document.getElementById('set-db-url').value = '';
+        document.getElementById('set-db-feedback').textContent = 'נותק — עבר לשמירה מקומית';
+        showToast('הסנכרון החיצוני נותק');
+      };
+
+      window.exportBackupJSON = function () {
+        downloadFile('home_backup_' + formatISO(new Date()) + '.json', JSON.stringify(store, null, 2), 'application/json');
+        showToast('קובץ הגיבוי ירד 💾');
+      };
+
+      window.importBackupJSON = function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var data = JSON.parse(reader.result);
+            store = Object.assign(createDefaultStore(), data);
+            persistStore();
+            closeModal('modal-settings');
+            showToast('הגיבוי שוחזר בהצלחה ✓');
+          } catch (err) {
+            showToast('קובץ גיבוי לא תקין');
+          }
+        };
+        reader.readAsText(file);
+      };
+
+      // =======================================================================
+      // 6. DYNAMIC PWA ICON & MANIFEST (SAFE TRY/CATCH)
+      // =======================================================================
+      function setupPWA() {
+        try {
+          var canvas = document.createElement('canvas');
+          canvas.width = 180;
+          canvas.height = 180;
+          var ctx = canvas.getContext('2d');
+          var grad = ctx.createLinearGradient(0, 0, 180, 180);
+          grad.addColorStop(0, '#1E293B');
+          grad.addColorStop(1, '#4F46E5');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, 180, 180);
+
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.fillStyle = '#FFFFFF';
+          ctx.lineWidth = 10;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+
+          ctx.beginPath();
+          ctx.moveTo(38, 86);
+          ctx.lineTo(90, 40);
+          ctx.lineTo(142, 86);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(54, 78);
+          ctx.lineTo(54, 134);
+          ctx.lineTo(126, 134);
+          ctx.lineTo(126, 78);
+          ctx.stroke();
+
+          ctx.fillRect(78, 102, 24, 32);
+
+          var iconData = canvas.toDataURL('image/png');
+          var appleLink = document.createElement('link');
+          appleLink.rel = 'apple-touch-icon';
+          appleLink.href = iconData;
+          document.head.appendChild(appleLink);
+
+          var manifest = {
+            name: 'Home',
+            short_name: 'Home',
+            display: 'standalone',
+            dir: 'rtl',
+            lang: 'he',
+            background_color: '#F2F2F7',
+            theme_color: '#F2F2F7',
+            icons: [{ src: iconData, sizes: '180x180', type: 'image/png' }]
+          };
+          var mBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+          var mLink = document.createElement('link');
+          mLink.rel = 'manifest';
+          mLink.href = URL.createObjectURL(mBlob);
+          document.head.appendChild(mLink);
+        } catch (e) {}
+      }
+
+      // =======================================================================
+      // 7. INSTANT BOOTSTRAP ON DOMCONTENTLOADED
+      // =======================================================================
+      document.addEventListener('DOMContentLoaded', function () {
+        initConfigFromUrlAndStorage();
+        loadFromLocal();
+        setupPWA();
+        renderAll();
+        if (customDbUrl) startRtdbPolling();
+        tryInitGeminiFirebase();
+
+        // Keep Buddy's elapsed walk timer updated every minute
+        setInterval(function () {
+          if (currentTab === 'buddy') renderBuddy();
+        }, 60000);
+      });
+    })();
+  </script>
+</body>
+</html>
